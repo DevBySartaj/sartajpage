@@ -1,0 +1,305 @@
+/* =================================================== */
+/* 🛠️ SARTAZ PORTFOLIO INTEGRATED MASTER SCRIPT SYSTEM */
+/* =================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // Core Layout Document Selection Nodes
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNavDrawer = document.getElementById("mobileNav");
+    const mobileOverlayMask = document.getElementById("mobileNavOverlay");
+
+    /* =================================================== */
+    /* 1. 🌟 FULL CONFLICT-FREE SLIDER & OVERLAY LOCK SYSTEM */
+    /* =================================================== */
+    if (mobileMenuBtn && mobileNavDrawer && mobileOverlayMask) {
+        
+        // Open/Close Slider menu button trigger event click handler
+        mobileMenuBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            mobileMenuBtn.classList.toggle("active");
+            mobileNavDrawer.classList.toggle("active");
+            mobileOverlayMask.classList.toggle("active"); // Opens the direct matte dark overlay sheet
+            
+            // 🌟 SCREEN SCROLL FREEZE: Page background scrolling freezes completely
+            document.body.classList.toggle("mobile-nav-lock");
+        });
+
+        // 🌟 50% BLANK AREA OUTSIDE CLICK SHUTDOWN ENGINE
+        // User jaise hi bache hue khali area ya kaali shade par click karega, menu automatic band ho jayega!
+        mobileOverlayMask.addEventListener("click", () => {
+            closeMobileMenuPanel();
+        });
+
+        // 🌟 CLOSE SIDEBAR INSTANTLY ON LINK REDIRECTION CLICK
+        // Strict mapping paths ensure no lock stays back during transitions rules
+        document.querySelectorAll(".mobile-nav-links-list a").forEach(link => {
+            link.addEventListener("click", () => {
+                closeMobileMenuPanel();
+            });
+        });
+
+        // Global secondary logic function to clean up open menu states layers
+        function closeMobileMenuPanel() {
+            mobileMenuBtn.classList.remove("active");
+            mobileNavDrawer.classList.remove("active");
+            mobileOverlayMask.classList.remove("active");
+            document.body.classList.remove("mobile-nav-lock"); // Re-enables full website page scrolling instantly
+        }
+    }
+
+    /* =================================================== */
+    /* 2. FIXED SMOOTH SCROLL ROUTER NAVIGATION            */
+    /* =================================================== */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+            if (!target) return;
+
+            e.preventDefault();
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
+
+    /* =================================================== */
+    /* 3. DYNAMIC FLOATING NAVBAR SCROLL EFFECT CHASSIS     */
+    /* =================================================== */
+    const navbar = document.getElementById("navbar");
+    if (navbar) {
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 50);
+        });
+    }
+
+    /* =================================================== */
+    /* 4. PERFORMANCE INTERSECTION VISIBILITY OBSERVER     */
+    /* =================================================== */
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px"
+    });
+
+    document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+    /* =================================================== */
+    /* 5. EXPERIENCES ACCORDION TIMELINE CONTROLLER MODULE */
+    /* =================================================== */
+    function initTimeline() {
+        const timelineItems = document.querySelectorAll(".timeline-item");
+        const timelineProgress = document.querySelector(".timeline-progress");
+        const timelineFilters = document.querySelectorAll(".timeline-filter");
+        const timelineContainer = document.querySelector(".timeline-container");
+
+        if (!timelineContainer) return;
+
+        function updateProgress() {
+            const rect = timelineContainer.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                const progress = Math.max(0, Math.min(1, (windowHeight - rect.top) / (rect.height + windowHeight)));
+                if (timelineProgress) {
+                    timelineProgress.style.height = `${progress * 100}%`;
+                }
+            }
+        }
+
+        function animateItems() {
+            timelineItems.forEach((item, index) => {
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8 && !item.classList.contains("visible")) {
+                    setTimeout(() => {
+                        item.classList.add("visible");
+                    }, index * 150);
+                }
+            });
+        }
+
+        /* ACTIVE CHRONO FILTERS TRACK TRIGGER ENGINE */
+        timelineFilters.forEach(filter => {
+            filter.addEventListener("click", function () {
+                const value = this.getAttribute("data-filter");
+
+                timelineFilters.forEach(btn => btn.classList.remove("active"));
+                this.classList.add("active");
+
+                timelineItems.forEach(item => {
+                    const category = item.getAttribute("data-category");
+
+                    if (value === "all" || category === value) {
+                        item.style.display = "block";
+                        setTimeout(() => {
+                            item.style.opacity = "1";
+                            item.style.transform = "translateY(0)";
+                        }, 100);
+                    } else {
+                        item.style.opacity = "0";
+                        item.style.transform = "translateY(30px)";
+                        setTimeout(() => {
+                            item.style.display = "none";
+                        }, 250);
+                    }
+                });
+            });
+        });
+
+        /* CENTRAL VECTOR NODES SCROLL SELECTION CORES LINKS */
+        document.querySelectorAll(".timeline-node").forEach(node => {
+            node.addEventListener("click", function () {
+                document.querySelectorAll(".timeline-node").forEach(n => n.classList.remove("active"));
+                this.classList.add("active");
+
+                const item = this.closest(".timeline-item");
+                item?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            });
+        });
+
+        window.addEventListener("scroll", () => {
+            updateProgress();
+            animateItems();
+        });
+
+        updateProgress();
+        animateItems();
+    }
+
+    // Launch chronological tracking initialization metrics safely
+    initTimeline();
+
+    /* =================================================== */
+    /* 6. DESKTOP STICKY LEFT PANEL FALLBACK                */
+    /* =================================================== */
+    // const stickyLeftPanel = document.querySelector('.services-left-image');
+    // if (stickyLeftPanel) {
+    //     const stickyTop = 120;
+    //     const stickyParent = stickyLeftPanel.parentElement;
+    //     const placeholder = document.createElement('div');
+    //     placeholder.style.width = '100%';
+    //     placeholder.style.height = `${stickyLeftPanel.offsetHeight}px`;
+    //     placeholder.style.visibility = 'hidden';
+    //     placeholder.style.display = 'none';
+    //     stickyParent.insertBefore(placeholder, stickyLeftPanel.nextSibling);
+
+    //     let parentTop = 0;
+    //     let parentHeight = 0;
+    //     let initialTop = 0;
+    //     let panelWidth = stickyLeftPanel.offsetWidth;
+
+    //     const updateMetrics = () => {
+    //         const parentRect = stickyParent.getBoundingClientRect();
+    //         parentTop = parentRect.top + window.pageYOffset;
+    //         parentHeight = stickyParent.offsetHeight;
+    //         const rect = stickyLeftPanel.getBoundingClientRect();
+    //         initialTop = rect.top + window.pageYOffset;
+    //         panelWidth = rect.width;
+    //         placeholder.style.height = `${stickyLeftPanel.offsetHeight}px`;
+    //     };
+
+    //     const handleSticky = () => {
+    //         const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    //         const panelHeight = stickyLeftPanel.offsetHeight;
+    //         const stopAt = parentTop + parentHeight - panelHeight - stickyTop;
+
+    //         if (scrollY >= initialTop - stickyTop && scrollY <= stopAt) {
+    //             stickyLeftPanel.style.position = 'fixed';
+    //             stickyLeftPanel.style.top = `${stickyTop}px`;
+    //             stickyLeftPanel.style.left = `${stickyParent.getBoundingClientRect().left}px`;
+    //             stickyLeftPanel.style.width = `${panelWidth}px`;
+    //             stickyLeftPanel.style.zIndex = '100';
+    //             placeholder.style.display = 'block';
+    //         } else if (scrollY > stopAt) {
+    //             stickyLeftPanel.style.position = 'absolute';
+    //             stickyLeftPanel.style.top = `${parentHeight - panelHeight}px`;
+    //             stickyLeftPanel.style.left = '0';
+    //             stickyLeftPanel.style.width = `${panelWidth}px`;
+    //             stickyLeftPanel.style.zIndex = '100';
+    //             placeholder.style.display = 'block';
+    //         } else {
+    //             stickyLeftPanel.style.position = '';
+    //             stickyLeftPanel.style.top = '';
+    //             stickyLeftPanel.style.left = '';
+    //             stickyLeftPanel.style.width = '';
+    //             stickyLeftPanel.style.zIndex = '';
+    //             placeholder.style.display = 'none';
+    //         }
+    //     };
+
+    //     const refreshSticky = () => {
+    //         updateMetrics();
+    //         handleSticky();
+    //     };
+
+    //     window.addEventListener('scroll', handleSticky);
+    //     window.addEventListener('resize', refreshSticky);
+    //     refreshSticky();
+    // }
+
+
+   // Is code ko kisi function ya event listener ke andar MAT daalna, direct bahar likhna
+function updateClock() {
+    const now = new Date();
+    
+    // Time format aur India (IST) timeZone set kiya
+    let options = { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit', 
+        hour12: true,
+        timeZone: 'Asia/Kolkata' // Isse India ka accurate time chalega
+    };
+    let timeString = now.toLocaleTimeString('en-US', options);
+    
+    // Desktop aur Mobile dono elements ko select kiya
+    const desktopClock = document.getElementById('liveClock');
+    const mobileClock = document.getElementById('mobileLiveClock');
+    
+    // Agar page par element maujood hai toh time insert karein
+    if (desktopClock) desktopClock.innerText = timeString;
+    if (mobileClock) mobileClock.innerText = timeString;
+}
+
+// Har 1 second me clock refresh hoga
+setInterval(updateClock, 1000);
+
+// Page load hote hi clock chalane ke liye
+updateClock();
+// Yahan se `});` ko hata diya hai kyunki uski wajah se script crash ho rahi thi
+
+});
+
+// Preloader logic using Session Storage
+document.addEventListener('DOMContentLoaded', function() {
+    const preloader = document.getElementById('preloader');
+    
+    if (preloader) {
+        // Check karein kya user pehle aa chuka hai
+        if (sessionStorage.getItem('preloaderShown') === 'true') {
+            preloader.style.display = 'none';
+        } else {
+            // Bulletproof Fast Timer: Bina internet speed ka wait kiye exact 2 second me zoom-out karega
+            setTimeout(() => {
+                preloader.classList.add('zoom-out-explode');
+                sessionStorage.setItem('preloaderShown', 'true');
+            }, 2000); // 2000ms matlab exact 2 second
+        }
+    }
+});
+
+

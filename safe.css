@@ -1,0 +1,249 @@
+/* ==========================
+   WHAT I DO SECTION
+========================== */
+
+#what-i-do {
+    padding: 80px 0;
+    position: relative;
+    width: 100%;
+}
+/* .fade-in{
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible{
+    opacity: 1;
+    transform: translateY(0);
+} */
+.container {
+    width: 95%;
+    max-width: 1400px !important; 
+    margin: auto;
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.section-title{
+    font-size: clamp(2.5rem,5vw,4rem);
+    color: white;
+    font-weight: 800;
+    margin-bottom: 20px;
+    position: relative;
+}
+.section-title::after {
+    content: "";
+    width: 150px;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #ffae00,
+        #ff7b00
+    );
+    border-radius: 50px;
+    display: block;
+    margin: 12px auto 0;
+}
+.section-subtitle{
+    max-width: 900px;
+    margin: auto;
+    margin-bottom: 40px;
+    color: rgba(255,255,255,0.85);
+    font-size: 20px;
+    line-height: 1.8;
+    font-weight: bold;
+}
+.container h1 {
+    margin-bottom: 35px;
+    text-align: center;
+    font-size: 40px;
+    color: #ffae00;
+}
+/* main layout */
+
+.services-split-wrapper,
+.services-split-wrapper3 {
+    display: grid !important;
+    grid-template-columns: 45% 1fr !important;
+    gap: 70px !important;
+    align-items: start !important;
+    position: relative !important;
+    width: 100% !important;
+}
+.services-split-wrapper2,
+.services-split-wrapper4 {
+    display: grid !important;
+    grid-template-columns: 1fr 45% !important;
+    gap: 70px !important;
+    align-items: start !important;
+    position: relative !important;
+    width: 100% !important;
+}
+
+/* LEFT SIDE */
+.services-left-image {
+    width: 100% !important;
+
+    position: sticky !important;
+    top: 120px !important;      /* स्क्रॉल पर स्क्रीन के ऊपर से गैप */
+    height: auto !important;
+    z-index: 100 !important;
+}
+.tech-logos-row {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important; /* 5 छोटे लोगोस के लिए 5 कॉलम */
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+}
+.services-image-box {
+    grid-column: 1 / -1 !important; /* पहले कॉलम से आखिरी कॉलम तक पूरी विड्थ लेगा */
+    grid-row: 1 !important;          /* जबरदस्ती पहली रो में सबसे ऊपर सेट */
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 30px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 20px !important;  /* नीचे के लोगोस से गैप */
+}
+.services-image-box img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: cover !important;
+}
+/* TECH LOGOS */
+.logo-item {
+    grid-row: 2 !important;          /* सभी लोगोस इमेज के नीचे वाली लाइन में आएंगे */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+.tech-logos-row{
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+.logo-bg-shape {
+    width: 70px;
+    height: 70px;
+
+    background: none;
+    border: none;
+    border-radius: 50%;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: 0.4s;
+    
+}
+.logo-bg-shape:hover {
+    transform: translateY(-8px);
+    border:none;
+}
+.logo-bg-shape i,
+.logo-text-center {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffae00;
+}
+.logo-text-flag {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    font-weight: bold;
+}
+
+/* RIGHT SIDE */
+.services-right-cards {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    margin-bottom: 50px !important;
+}
+
+/* SERVICE CARDS */
+
+.service-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    padding: 20px 25px;
+    border-radius: 25px;
+    transition: all 0.4s ease;
+
+}
+.service-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: #ff7b00;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 40px rgba(255, 174, 0, 0.1);
+}
+.service-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 174, 0, 0.1);
+    border: 1px solid rgba(255, 174, 0, 0.25);
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    margin-bottom: 12px;
+    transition: all 0.4s ease;
+}
+.service-card:hover .service-icon {
+    background: #ffae00;
+}
+.service-icon i {
+    font-size: 22px;
+    color: white;
+}
+.service-card:hover .service-icon i {
+    color: #000;
+}
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: white;
+    letter-spacing: 1.2px;
+}
+.service-card p {
+    color:rgba(255,255,255,0.8);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+.service-tag {
+    display: inline-block;
+    padding: 8px 20px;
+
+    background: rgba(255,174,0,0.15);
+    border: 1px solid rgba(255,174,0,0.3);
+    border-radius: 50px;
+
+    color: #ffae00;
+    font-size: 14px;
+    font-weight: 700;
+}
+.service-card:hover .service-tag{
+    color: black;
+    background-color: #ffae00;
+}
