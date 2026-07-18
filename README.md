@@ -45,7 +45,7 @@ To run this project locally, follow these simple steps:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/sartajpage/sartajpage
    ```
 2. Navigate into the project folder:
    ```bash
