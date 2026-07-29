@@ -12,18 +12,14 @@ body{
     nav {
         padding: 0.8rem 0;
     }
-     nav.scrolled{
-        width: 96%;
-        border-radius: 100px;
-    }
      .nav-container{
         width: 94%;
     }
     .logo{
-        gap: 10px;
+        gap: 5px;
     }
     .logo-text {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
     }
     .hi-logo {
         width: 45px;
@@ -117,7 +113,6 @@ body{
     }
     .social-media{
         width: 100%;
-        margin-top: -140px;
         gap: 22px;
     }
 
@@ -141,14 +136,15 @@ body{
     .ido-conatainer h1 {
         font-size: 30px;
         margin-bottom: 15px;
-        margin-top: 45px; 
+        margin-top: 55px; 
         padding: 15px;
     }
     .all-logo-box{
+        margin-top: 30px;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 5px;
+        gap: 35px;
          
     }
     .logo-bg-shape img{

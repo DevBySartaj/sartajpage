@@ -114,13 +114,14 @@ body{
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 2px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50%;
+   
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 3px 3px #ffffff;
 }
 
 @keyframes counter-rotate {
@@ -185,17 +186,19 @@ body{
     transform: translate(-50%, -50%);
     width: 160px;
     height: 160px;
-    background: linear-gradient(135deg, #ffae00, #ff7b00);
+    background: transparent;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 45px rgba(255, 123, 0, 0.4);
+   border: 1px solid #ffffff2a;
     z-index: 10;
+
+    box-shadow: 2px 2px #ffae00;
 }
 .skills-center i {
     font-size: 50px;
-    color: #000000; /* Solid center terminal icon black kiya heavy contrast look ke liye */
+    color: #ffffff; /* Solid center terminal icon black kiya heavy contrast look ke liye */
 }
 .skills-list {
     display: flex;
@@ -208,17 +211,18 @@ body{
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+    
     padding: 1.2rem 1.5rem;
     transition: all 0.3s ease;
     
     /* 🛠️ LEFT GLOW FIX: Blue strip border ko permanently radiant orange kiya */
-    border-left: 4px solid white; 
+     box-shadow: 3px 3px #ffffff;
 }
 .skill-item:hover {
     transform: translateX(8px);
     background: rgba(255, 174, 0, 0.03);
-    border-left-color: #ff7b00; /* Hover karne par border deep red-orange segment me badlega */
+     box-shadow: 3px 3px #ffae00;
+
 }
 .skill-item h4 {
     font-size: 1.15rem;
@@ -299,7 +303,7 @@ body{
     display: grid;
     grid-template-columns: 0.8fr 1.2fr; /* Image visual panel left me, details right me */
     gap: 4rem;
-    border-radius: 30px;
+  
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     align-items: center;
@@ -311,16 +315,17 @@ body{
     height: 400px;
     background: rgba(255, 255, 255, 0.2);
     border: 1px solid #ff7b0069;
-    border-radius: 24px;
+   
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
     transition: all 0.2s ease;
+
+    box-shadow: 5px 5px #ffffff;
 }
 .ai-visual-panel:hover{
-    transform: translateY(-4px);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.212);
+    transform: translateY(-2px);
 }
 .ai-center-brain-icon {
     font-size: 70px;
@@ -353,11 +358,13 @@ body{
     text-transform: uppercase;
     letter-spacing: 1px;
     background:#ffae00;
-    border: 1px solid rgba(255, 174, 0, 0.2);
+    border: 1px solid black;
     padding: 5px 14px;
-    border-radius: 50px;
+    
     display: inline-block;
     margin-bottom: 15px;
+
+    box-shadow: 4px 4px #ffffff;
 }
 .ai-text-panel h2 {
     font-size: clamp(1.8rem, 3vw, 2.5rem);
@@ -417,7 +424,7 @@ body{
 .cta-glass-banner {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
+    
     padding: 20px 45px;
     display: flex;
     justify-content: space-between; /* Text left side button right side */
@@ -428,6 +435,8 @@ body{
     gap: 30px;
 
     margin-top: -50px;
+
+    box-shadow: 4px 4px #ffae00;
 }
 .cta-banner-left {
     text-align: left;
@@ -450,23 +459,23 @@ body{
     gap: 10px;
     padding: 14px 28px;
     background: #ffae00;
-    border: 1px solid rgba(255, 174, 0, 0.25);
-    border-radius: 50px;
+    border: 1px solid black;
+    
     color: black;
     text-decoration: none;
     font-size: 15px;
     font-weight: 700;
     white-space: nowrap;
     transition: all 0.3s ease;
-    box-shadow: 5px 0px 15px rgba(255, 174, 0, 0.1);
+    box-shadow: 4px 4px  #ffffff;
 }
 .cta-redirect-orange-btn:hover {
     background: transparent;
     color: white;
     border-color: #ffae00;
     transform: translateY(-2px);
-    /* 🌟 RIGHT SHADOW GLOW: Hover par strictly right-taraf shadow chamkega */
-    box-shadow: 8px 4px 22px rgba(255, 174, 0, 0.45);
+    
+    
 }
 .cta-redirect-orange-btn i {
     font-size: 14px;
@@ -544,7 +553,6 @@ body{
     .skills-center {
         width: 100px !important; /* Center ball diameter optimized for mobile viewport */
         height: 100px !important;
-        box-shadow: 0 0 30px rgba(255, 123, 0, 0.35);
     }
     .skills-center i {
         font-size: 35px !important; /* Central wire-network connector graphic size fix */
@@ -555,9 +563,8 @@ body{
         margin-top: -30px;
     }
     .skill-item {
-        border: 1px solid rgba(255, 255, 255, 0.3);
         padding: 2rem 1.rem !important;
-        border-radius: 20px !important;
+        
     }
     .skill-item h4 {
         font-size: 23px !important;

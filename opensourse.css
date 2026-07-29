@@ -40,16 +40,21 @@
     gap: 10px;
     backdrop-filter: blur(15px);
 
-    transition: .3s;
+    transition: .2s;
+    
 
 }
 .ecosystem-card img{
     width: 80px !important;
-    height: 80px !;
+    height: 80px !important;
+    background: white;
+    border: 1px solid black;
+
+    box-shadow: 4px 4px #ffae00;
 }
 
 .ecosystem-card:hover{
-    transform: translateY(-8px);
+    transform: translateY(-3px);
     border-color: #ffae00;
 }
 
@@ -93,7 +98,6 @@
     padding: 12px 24px;
 
     border: 1px solid rgba(255,174,0,0.3);
-    border-radius: 50px;
 
     background: rgba(255,174,0,0.08);
 
@@ -101,6 +105,7 @@
     font-weight: 600;
 
     backdrop-filter: blur(15px);
+    box-shadow: 3px 3px #ffffff
 }
 
 .learning-badge i{
@@ -162,22 +167,21 @@
 
     border: 1px solid rgba(255,255,255,0.12);
 
-    border-radius: 30px;
 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 
-    transition: 0.4s ease;
+    transition: 0.2s ease;
     margin-top: -10px;
+
+    box-shadow: 4px 4px #ffae00;
 }
 
 .roadmap-card:hover{
 
-    transform: translateY(-10px);
+    transform: translateY(-3px);
 
     border-color: rgba(255,174,0,0.5);
-
-    box-shadow: 0 20px 40px rgba(255,174,0,0.15);
 }
 
 /* ==========================
@@ -195,11 +199,13 @@
 
     margin-bottom: 15px;
 
-    border-radius: 50%;
+   
 
     background: rgba(255,174,0,0.15);
 
     border: 1px solid rgba(255,174,0,0.25);
+
+    box-shadow: 4px 4px #ffffff;
 }
 
 .card-icon i{
@@ -289,13 +295,15 @@
     background: rgba(255,174,0,0.08);
     border: 1px solid rgba(255,174,0,0.25);
 
-    border-radius: 50px;
+    
 
     color: #ffae00;
     font-weight: 600;
 
     backdrop-filter: blur(15px);
     margin-bottom: -60px;
+    
+    box-shadow: 4px 4px #ffffff;
 }
 
 .dev-badge i{
@@ -341,21 +349,23 @@
 
     border: 1px solid rgba(255,255,255,0.12);
 
-    border-radius: 30px;
 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 
-    transition: 0.4s ease;
+    transition: 0.2s ease;
+
+    box-shadow: 4px 4px #ffae00;
+
 }
 
 .dev-card:hover{
 
-    transform: translateY(-10px);
+    transform: translateY(-4px);
 
     border-color: rgba(255,174,0,0.5);
 
-    box-shadow: 0 20px 40px rgba(255,174,0,0.15);
+    
 }
 
 /* ==========================
@@ -373,10 +383,12 @@
 
     margin-bottom: 15px;
 
-    border-radius: 50%;
+    
 
     background: rgba(255,174,0,0.15);
     border: 1px solid rgba(255,174,0,0.25);
+    box-shadow: 3px 3px #ffffff;
+
 }
 
 .dev-icon i{
@@ -428,11 +440,11 @@
 
     color: #111;
 
-    border-radius: 50px;
-
     font-size: 13px;
 
     font-weight: 700;
+    border:  1px solid black;
+    box-shadow: 3px 3px #ffffff
 }
 
 /* note  */
@@ -458,23 +470,24 @@
 
     background: rgba(255,255,255,0.05);
 
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(255, 255, 255, 0.433);
 
-    border-radius: 35px;
+    
 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 
-    transition: 0.4s ease;
+    transition: 0.2s ease;
+    box-shadow: 5px 5px #ffae00;
+
 }
 
 .philosophy-content:hover{
 
-    transform: translateY(-8px);
+    transform: translateY(0px);
 
     border-color: rgba(255,174,0,0.5);
 
-    box-shadow: 0 20px 40px rgba(255,174,0,0.15);
 }
 
 /* ==========================
@@ -493,13 +506,13 @@
 
     border: 1px solid rgba(255,174,0,0.25);
 
-    border-radius: 50px;
-
     color: #ffae00;
 
     font-weight: 600;
 
     backdrop-filter: blur(15px);
+
+    box-shadow: 3px 3px #ffffff;
 }
 
 .philosophy-badge i{
@@ -546,11 +559,7 @@
 
     padding: 25px;
 
-    border-left: 5px solid #ffae00;
-
     background: rgba(255,174,0,0.08);
-
-    border-radius: 20px;
 
     color: #fff;
 
@@ -559,6 +568,9 @@
     font-style: italic;
 
     line-height: 1.8;
+    box-shadow: 4px 4px #ffffff;
+    border:1px solid rgba(255, 255, 255, 0.166);
+
 }
 
 
@@ -641,7 +653,6 @@
 
     .roadmap-card{
         padding: 5px 15px;
-        border-radius: 20px;
     }
 
     .roadmap-card:hover{
@@ -738,7 +749,6 @@
 
     .dev-card{
         padding: 20px;
-        border-radius: 20px;
     }
 
     .dev-card:hover{

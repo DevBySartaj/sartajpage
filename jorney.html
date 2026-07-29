@@ -117,70 +117,63 @@
 
 <body>
 
-    <div id="preloader">
-        <div class="preloader-content">
-            <h3 class="preload-welcome">Welcome to this page</h3>
-            <div class="preload-img-box">
-                <!-- Yahan apni profile image ka naam/path dalein -->
-                <img src="sartaz dp.jpeg" alt="Sartaz Profile" class="preload-avatar">
-            </div>
-            <h1 class="preload-name">Sartaj Page</h1>
-            <div class="preload-loader"></div>
-        </div>
-    </div>
+    <!-- वेबसाइट के सबसे ऊपर रहने वाली प्रीलोडर बार -->
+    <div id="bh-preloader"></div>
 
     <!-- Navbar -->
     <nav id="navbar">
-    <div class="nav-container">
+        <div class="nav-container">
 
-        <a href="index.html" class="logo">
-            <img class="hi-logo" src="1f44b.gif" alt="Logo">
-            <div class="logo-text">Hello..</div>
-        </a>
+            <a href="index.html" class="logo">
+                <img class="hi-logo" src="1f44b.gif" alt="Waving hand">
+                <span class="logo-text">DevBySartaj /></span>
+            </a>
 
-        <ul class="nav-links">
-            <li><a href="index.html" >Home</a></li>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="education.html">Qualification</a></li>
+                <li><a href="skill.html">Expertise</a></li>
+                <li><a href="jorney.html" class="active">Experience</a></li>
+
+                <li class="nav-dropdown-item">
+                    <a href="#" class="dropdown-trigger-link" aria-haspopup="true" aria-expanded="false">
+                        <span>Projects</span>
+                        <i class="fa-solid fa-chevron-down dropdown-arrow-icon"></i>
+                    </a>
+
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="portfolio.html">Some Projects</a></li>
+                        <li><a href="opensource.html">Open Source Core</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
+            </ul>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <ul class="mobile-nav-links-list">
+            <li><a href="index.html">Home</a></li>
             <li><a href="education.html" >Qualification</a></li>
             <li><a href="skill.html">Expertise</a></li>
             <li><a href="jorney.html" class="active">Experience</a></li>
-
-            <li class="nav-dropdown-item">
-                <a href="#" class="dropdown-trigger-link ">
-                    <span>Projects</span>
-                    <i class="fa-solid fa-chevron-down dropdown-arrow-icon "></i>
-                </a>
-
-                <ul class="nav-dropdown-menu">
-                    <li><a href="portfolio.html">Some Projects</a></li>
-                    <li><a href="opensource.html">Open Source Core</a></li>
-                </ul>
-            </li>
-
+            <li><a href="portfolio.html">Some Projects</a></li>
+            <li><a href="opensource.html">Open Source Core</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
+            <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
-
-        <div class="mobile-menu-btn" id="mobileMenuBtn">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
     </div>
-</nav>
-
-<div class="mobile-nav" id="mobileNav">
-    <ul class="mobile-nav-links-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="education.html" >Qualification</a></li>
-        <li><a href="skill.html" >Expertise</a></li>
-        <li><a href="jorney.html" class="active">Experience</a></li>
-        <li><a href="portfolio.html" >Some Projects</a></li>
-        <li><a href="opensource.html">Open Source Core</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
-    </ul>
-</div>
 
 <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 

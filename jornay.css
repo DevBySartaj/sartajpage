@@ -123,20 +123,21 @@ body{
     background: rgba(255, 255, 255, 0.03) !important;
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
-    border: 1px solid #ff7b006c !important;
-    border-radius: 22px !important;
+    border: 1px solid #b6b5b56c !important;
     padding: 2rem !important;
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
     cursor: pointer;
+
+    box-shadow: 5px 5px #ffae00;
 }
 
 .timeline-content:hover {
     transform: translateY(-4px);
     border-color: rgba(255, 174, 0, 0.25) !important;
     background: rgba(255, 255, 255, 0.05) !important;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    
 }
 
 .timeline-content::before {
@@ -175,12 +176,13 @@ body{
     padding: 5px 16px;
     background: linear-gradient(135deg, #ffae00, #ff7b00) !important;
     color: #000000 !important; /* Bold sharp black fonts on orange capsule */
-    border-radius: 50px !important;
+   
     font-size: 12px;
     font-weight: 700;
     margin-bottom: 12px;
     letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(255, 123, 0, 0.25);
+    box-shadow:3px 3px #ffffff;
+    border: 1px solid  black;
 }
 
 .timeline-title {
@@ -215,13 +217,14 @@ body{
 
 .timeline-skill {
     padding: 4px 12px;
-    background: rgba(255, 174, 0, 0.05) !important;
-    border: 1px solid rgba(255, 174, 0, 0.15) !important;
-    border-radius: 50px !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    
     font-size: 12px;
     font-weight: 600;
     color: #ffae00 !important; /* Synced labels */
     transition: all 0.3s ease;
+box-shadow: 2px 2px #ffffff;
 }
 
 .timeline-skill:hover {
@@ -270,21 +273,23 @@ body{
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 50px !important;
-    color: rgba(255, 255, 255, 0.6) !important;
+    
+    color: rgba(255, 255, 255, 0.865) !important;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
+
+    
 }
 
 .timeline-filter:hover,
 .timeline-filter.active {
     background: #ffae00 !important;
-    border-color: #ffae00 !important;
+    border-color: black !important;
     color: #000000 !important; /* Fonts switch to solid dark black on selection focus */
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 174, 0, 0.25);
+    box-shadow: 3px 3px #ffffff;
 }
 
 
@@ -306,7 +311,7 @@ body{
 .accordion-container {
     display: flex;
     flex-direction: column;
-    gap: 14px; /* Screenshot bars ke beech ka balanced gap */
+    gap: 20px; /* Screenshot bars ke beech ka balanced gap */
     width: 100%;
     margin-top: 35px;
 
@@ -314,16 +319,18 @@ body{
 .accordion-item {
     background: rgba(255, 255, 255, 0.03); /* Modern Translucent Interface */
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 12px; /* Slim curved borders jaisa image me hai */
     overflow: hidden;
     width: 100%;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 
     margin-bottom: 20px;
+    box-shadow: 4px 4px #fff;
 }
 .accordion-item:hover {
     border-color:#ffae00; /* Theme orange slow border hover glow */
     background: rgba(255, 255, 255, 0.05);
+    box-shadow: 4px 4px #ffae00
+
 }
 .accordion-item.active {
     border-color: #ffae00; /* Main Theme Orange Glow */
@@ -403,7 +410,7 @@ body{
     width: 55px;
     height: 55px;
     background: #ffffff; /* Local images brand PNG sharp display canvas backdrop */
-    border: 3px solid rgba(255, 174, 0, 0.3);
+    border: 2px solid rgba(255, 174, 0, 0.3);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -421,11 +428,12 @@ body{
 .timeline-details-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.253);
-    border-radius: 14px;
+   
     padding: 22px 25px;
     flex: 1; /* Horizontal horizontal available frame width automatic full auto coverage */
     text-align: left;
     transition: all 0.3s ease;
+    box-shadow: 3px 3px #ffffff;
 }
 .timeline-card-header {
     display: flex;
@@ -555,7 +563,6 @@ body{
         right: 20px;
         padding: 20px !important; 
         text-align: left !important;
-        border-radius: 18px !important;
     }
     
     /* Pointer Triangle Arrow aligned to face left side system axis line */

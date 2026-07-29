@@ -87,8 +87,20 @@ body{
 .project-name{
     font-size: 50px;
     font-weight: bold;
-    padding: 20px;;
+    padding: 5px 20px;
     text-align: center;
+
+    width: fit-content;
+    background: #ffae00;
+    margin: 0 auto;
+
+    color: black;
+    border: black;
+    box-shadow: 4px 4px #ffffff;
+    border: 1px solid black;
+    
+
+    
 }
 /* Main Container Grid Formulation */
 .portfolio-grid {
@@ -99,6 +111,7 @@ body{
     width: 100%;
     margin: 35px auto 0 !important;
     box-sizing: border-box;
+    
 }
 /* Redirection Wrapper Link Settings Reset */
 .portfolio-card-link-wrapper {
@@ -111,8 +124,8 @@ body{
 /* 🌟 DYNAMIC TRANSLUCENT DARK MATRIX CARD TILES */
 .portfolio-card-github-style {
     background: rgba(0, 0, 0, 0.082) !important;
-    border: 1px solid rgba(255, 136, 0, 0.479) !important;
-    border-radius: 20px; /* Smooth professional rounded sleek corners */
+    border: 1px solid rgba(255, 255, 255, 0.463) !important;
+    
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -120,12 +133,14 @@ body{
     height: 100%; /* 🌟 AUTO-HEIGHT SYNC: Teeno cards ki unchai hamesha ek-dusre ke barabar rahegi */
     box-sizing: border-box;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+    box-shadow: 4px 4px #ffae00;
 }
 .portfolio-card-link-wrapper:hover .portfolio-card-github-style {
     border-color: rgba(255, 123, 0, 0.35) !important; 
     background: rgba(255, 255, 255, 0.03) !important;
-    transform: translateY(-4px); /* Clean micro vertical floating lift elevation */
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px); /* Clean micro vertical floating lift elevation */
+    
 }
 .repo-card-top {
     display: flex;
@@ -152,7 +167,7 @@ body{
 }
 .repo-arrow-icon {
     font-size: 15px;
-    color: rgba(255, 255, 255, 0.3);
+    color: white;
     transition: all 0.3s ease;
 }
 .portfolio-card-link-wrapper:hover .repo-arrow-icon {
@@ -211,13 +226,15 @@ body{
     background-color: #ffae00;       
     color: black !important;     
     text-decoration: none;
-    border-radius: 50px;
+    
     font-weight: 600;
     font-size: 15px;
-    border: 1px solid #ffae00;
+    border: 1px solid black;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    box-shadow: 4px 4px #ffffff;
 }
 .more-projects-btn i {
     margin-left: 10px;
@@ -226,7 +243,7 @@ body{
 .more-projects-btn:hover {
     background-color: transparent; 
     border-color: #ffae00;      /* गिटहब का सिग्नेचर हरा रंग */
-    box-shadow: 0 4px 14px rgba(46, 164, 79, 0.3);
+    
     transform: translateY(-2px);    /* बटन हल्का सा ऊपर उठेगा */
     color: white !important;
 }

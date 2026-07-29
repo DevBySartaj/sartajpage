@@ -9,7 +9,7 @@
 
 .contact-wrapper{
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
@@ -30,8 +30,8 @@
 }
 
 .profile-img{
-    width: 300px;
-    height: 300px;
+    width: 400px;
+    height: 400px;
     object-fit: cover;
     border-radius: 50%;
     border: 4px solid rgba(255,255,255,0.1);
@@ -39,7 +39,7 @@
         0 0 20px rgba(255, 174, 0, 0.3),
         0 0 50px rgba(255, 136, 0, 0.2);
     transition: .4s;
-    object-position: center 16%;
+    object-position: center 25%;
 }
 
 .profile-img:hover{
@@ -50,6 +50,7 @@
     margin-top: 25px;
     font-size: 2rem;
     font-weight: 700;
+    color: #ffb300;
 }
 
 .contact-left p{
@@ -67,9 +68,9 @@
     flex: 1;
     min-width: 320px;
 
-    padding: 35px;
+    padding: 50px 35px;
 
-    border-radius: 25px;
+   
 
     background: rgba(255,255,255,0.05);
 
@@ -79,7 +80,7 @@
     border: 1px solid rgba(255,255,255,0.1);
 
     box-shadow:
-        0 10px 40px rgba(0,0,0,0.3);
+       5px 5px #ffb300
 }
 
 .my-detail{
@@ -191,7 +192,15 @@
 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border-radius: 30px;
+    
+    box-shadow: 4px 4px #ffffff;
+    transition: all 0.2 ease;
+}
+.contact-form:hover{
+    transform: translateY(-2px);
+    box-shadow: 4px 4px #ffb300;
+
+
 }
 
 .contact-form-box h2{
@@ -209,7 +218,7 @@
     width: 100%;
     padding: 15px 18px;
 
-    border-radius: 12px;
+   
 
     border: 1px solid rgba(255,255,255,0.1);
 
@@ -220,12 +229,15 @@
     outline: none;
 
     transition: 0.3s;
+    box-shadow: 2px 2px #fff;    
+    
 }
 
 .input-group input:focus,
 .input-group textarea:focus{
+    box-shadow: 2px 2px #ffb300;    
     border-color: #ffb300;
-    box-shadow: 0 0 15px rgba(255,179,0,0.3);
+   
 }
 
 .input-group textarea{
@@ -239,8 +251,7 @@
     margin-top: 10px;
     padding: 14px 30px;
 
-    border: none;
-    border-radius: 50px;
+    border: 1px solid black;
 
     background: linear-gradient(135deg,#ff8c00,#ffcc00);
 
@@ -249,7 +260,9 @@
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition: 0.2s;
+    box-shadow: 4px 4px #ffffff;
+
 }
 
 .contact-form button i{
@@ -257,8 +270,13 @@
 }
 
 .contact-form button:hover{
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(255,170,0,0.4);
+    transform: translateY(-2px);
+     background: linear-gradient(
+     135deg,
+     #ffb300,
+     #ff8c00
+     );
+    
 }
 
 /* ==========================

@@ -303,3 +303,40 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
+
+
+
+ document.addEventListener("DOMContentLoaded", function () {
+        const preloader = document.getElementById("bh-preloader");
+        let progress = 0;
+
+        // 1. शुरुआत में तुरंत 35%-40% तक बार को पहुंचाएं
+        progress = 40;
+        preloader.style.width = progress + "%";
+
+        // 2. जब तक पेज लोड हो रहा है, थोड़ा-थोड़ा आगे सरकाएं
+        let slowInterval = setInterval(() => {
+            if (progress < 55) {
+                progress += 2;
+                preloader.style.width = progress + "%";
+            }
+        }, 150);
+
+        // 3. जैसे ही पेज लोड पूरा हो (चाहे वह पलक झपकते ही क्यों न हो जाए)
+        window.addEventListener("load", function () {
+            clearInterval(slowInterval); // पुराने टाइमर को तुरंत रोकें
+            
+            // ज़बरदस्ती बार को फुल स्पीड में 100% (पूरी दाईं तरफ) भेजें
+            preloader.style.width = "100%"; 
+
+            // 100% तक पहुँचने के एनीमेशन (0.4s) को पूरा होने का समय दें, फिर गायब करें
+            setTimeout(() => {
+                preloader.style.opacity = "0";
+                
+                // पूरी तरह गायब होने के बाद डिस्प्ले बंद करें
+                setTimeout(() => {
+                    preloader.style.display = "none";
+                }, 300);
+            }, 450); // यह टाइमर पक्का करेगा कि बार 100% तक जाती हुई आँखों को दिखे
+        });
+    });

@@ -5,7 +5,6 @@
          Basic Meta
     ========================== -->
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- =========================
@@ -13,56 +12,67 @@
     ========================== -->
     <title>Sartaj Page | Creative Developer & Designer</title>
 
-    <meta name="description" content="Official portfolio of Sartaj Ali (Sartaj Page). Creative Developer, Web Designer, UI/UX Enthusiast, and Tech Learner. Explore my projects, education, expertise, experience, certifications, achievements, and contact information.">
+    <meta name="description" content="Official portfolio of Sartaj Ali (Sartaj Page). Creative Developer, Web Designer, UI/UX Enthusiast and Tech Learner. Explore my projects, education, expertise, experience, certifications and contact information.">
 
-    <meta name="keywords" content="Sartaj Page, Sartaj Ali, Portfolio, Creative Developer, Web Developer, Frontend Developer, HTML, CSS, JavaScript, UI UX Designer, Web Designer, Firebase, GitHub, Bihar, India">
+    <meta name="keywords" content="Sartaj Page, Sartaj Ali, Portfolio, Creative Developer, Frontend Developer, Web Developer, HTML, CSS, JavaScript, UI UX Designer, Firebase, GitHub, Bihar, India">
 
     <meta name="author" content="Sartaj Ali">
 
     <meta name="robots" content="index, follow, max-image-preview:large">
 
+    <meta name="theme-color" content="#0d1117">
+
     <link rel="canonical" href="https://www.sartajpage.site/">
 
     <!-- =========================
-         Theme
+         Open Graph
     ========================== -->
-    <meta name="theme-color" content="#0d1117">
-
-    <!-- =========================
-         Open Graph (Facebook)
-    ========================== -->
-    <meta property="og:locale" content="en_US">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Sartaj Page">
+
     <meta property="og:title" content="Sartaj Page | Creative Developer & Designer">
-    <meta property="og:description" content="Official portfolio of Sartaj Ali. Explore my projects, education, expertise, experience, certifications and contact details.">
+
+    <meta property="og:description" content="Official portfolio of Sartaj Ali. Explore my projects, education, expertise, experience, certifications and contact information.">
+
     <meta property="og:url" content="https://www.sartajpage.site/">
+
     <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
+
     <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
-    <meta property="og:image:alt" content="Sartaj Page Portfolio">
+
     <meta property="og:image:width" content="1200">
+
     <meta property="og:image:height" content="630">
+
+    <meta property="og:image:alt" content="Sartaj Page Portfolio">
 
     <!-- =========================
          Twitter / X
     ========================== -->
     <meta name="twitter:card" content="summary_large_image">
+
     <meta name="twitter:title" content="Sartaj Page | Creative Developer & Designer">
-    <meta name="twitter:description" content="Official portfolio of Sartaj Ali. Explore my projects, education, expertise, experience and contact details.">
+
+    <meta name="twitter:description" content="Official portfolio of Sartaj Ali. Explore my projects, education, expertise, experience and contact information.">
+
     <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
 
     <!-- =========================
          Favicon
     ========================== -->
     <link rel="icon" type="image/png" sizes="32x32" href="webdp.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="webdp.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="webdp.png">
+
+    <link rel="apple-touch-icon" href="webdp.png">
 
     <!-- =========================
-         CSS Files
+         Google Fonts
     ========================== -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mobile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- =========================
          Font Awesome
@@ -73,7 +83,14 @@
           referrerpolicy="no-referrer">
 
     <!-- =========================
-         Schema.org (JSON-LD)
+         CSS Files
+    ========================== -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="index.css">
+
+    <!-- =========================
+         Schema.org
     ========================== -->
     <script type="application/ld+json">
     {
@@ -86,7 +103,8 @@
       "jobTitle":"Creative Developer & Designer",
       "description":"Creative Developer, Web Designer, UI/UX Enthusiast and Tech Learner.",
       "sameAs":[
-        "https://www.sartazpage.web.app/"
+        "https://www.sartajpage.site/",
+        "https://sartajpage.web.app/"
       ]
     }
     </script>
@@ -98,17 +116,20 @@
 <body>
 
     <!-- WEBSITE PRELOADER START -->
-    <div id="preloader">
+    <!-- <div id="preloader">
         <div class="preloader-content">
             <h3 class="preload-welcome">Welcome to this page</h3>
             <div class="preload-img-box">
-                <!-- Yahan apni profile image ka naam/path dalein -->
                 <img src="sartaz dp.jpeg" alt="Sartaz Profile" class="preload-avatar">
             </div>
             <h1 class="preload-name">Sartaj Page</h1>
             <div class="preload-loader"></div>
         </div>
-    </div>
+    </div> -->
+
+    <!-- वेबसाइट के सबसे ऊपर रहने वाली प्रीलोडर बार -->
+    <div id="bh-preloader"></div>
+
 
 
     <!-- Navbar -->
@@ -117,7 +138,7 @@
 
             <a href="index.html" class="logo">
                 <img class="hi-logo" src="1f44b.gif" alt="Waving hand">
-                <span class="logo-text">Hello..</span>
+                <span class="logo-text">DevBySartaj /></span>
             </a>
 
             <ul class="nav-links">
@@ -138,6 +159,7 @@
                     </ul>
                 </li>
 
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
@@ -159,6 +181,7 @@
             <li><a href="jorney.html">Experience</a></li>
             <li><a href="portfolio.html">Some Projects</a></li>
             <li><a href="opensource.html">Open Source Core</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -191,47 +214,64 @@
     </div>
 
     <!-- hero / about section -->
-    <section id="home" class="hero fade-in">
+    <section id="home" class="blog-hero">
+    <!-- बैकग्राउंड ओवरले इमेज और इफेक्ट्स के लिए -->
+    <div class="bh-overlay"></div>
 
-        <div class="photo-hero">
-            <div class="hero-content">
-                <h1>Sartaz Dess.</h1>
-                <p class="subtitle">Creative Developer &amp; Designer</p>
-                <p class="hero-description">
-                    I am driven by the passion to engineer complete digital systems from scratch. My mission is to design sustainable, high-impact products that are scalable, efficient, and built to transform businesses.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="portfolio.html" class="cta-primary">View My Work</a>
-                    <a href="contact.html" class="cta-secondary">Let's Talk</a>
-                </div>
-
-                <div class="stats-section">
-                    <div class="stat-card">
-                        <span class="stat-number">10+</span>
-                        <span class="stat-label">Projects</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">2+</span>
-                        <span class="stat-label">Years</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Clients</span>
-                    </div>
-                </div>
-
-                <div class="download-wrap">
-                    <a href="resume.pdf" class="download"><i class="fa-solid fa-arrow-down"></i> Download Resume</a>
-                </div>
-            </div>
-
-            <div class="img1">
-                <img src="sartaz.png" alt="Sartaz Dess profile illustration">
-            </div>
+    <div class="bh-container">
+        <!-- छोटा कोडिंग टैग/बैज जो सबसे ऊपर है -->
+        <div class="bh-badge-wrapper">
+            <span class="bh-badge">"Explore My Personal <strong>Portfolio</strong>, Codebases &amp; Projects"</span>
         </div>
 
-    </section>
+        <!-- मुख्य हेडलाइन -->
+       <!-- Main Heading -->
+        <h1 class="bh-title">Welcome to <span style="color: #ffae00;">DevBySartaj</span></h1>
+        
+        <!-- Typing Subheading -->
+        <h2 class="bh-subtitle">
+        Creative Developer, Designer &amp; <span id="typing-text"></span>
+        </h2>
+
+        <!-- छोटा विवरण/पैराग्राफ -->
+        <p class="bh-description">
+            I am driven by the passion to engineer complete digital systems from scratch. At <strong>DevBySartaj</strong>, my mission is to design sustainable, high-impact products that are scalable, efficient, and built to transform businesses.
+        </p>
+
+        <!-- कॉल टू एक्शन बटन्स -->
+        <div class="bh-actions">
+            <a href="portfolio.html" class="bh-btn bh-btn-primary">View My Work</a>
+            <a href="contact.html" class="bh-btn bh-btn-secondary"><i class="fa-solid fa-comment"></i>Let's Talk</a>
+            <a href="https://blogdevbysartaj.web.app/html/blogpage01" class="bh-btn bh-btn-outline"><i class="fa-solid fa-desktop"></i>Read Blogs..</a>
+         <!-- target="_blank" से नए टैब में खुलेगा, और download हटाने से पहले दिखाई देगा -->
+        <a href="raja declartion.pdf" target="_blank" class="bh-btn bh-btn-outline">
+            <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+
+        </div>
+
+        <!-- नीचे का स्टैट्स सेक्शन -->
+        <div class="bh-stats">
+            <div class="bh-stat-card">
+                <span class="bh-stat-num">10+</span>
+                <span class="bh-stat-label"> Projects &amp; Blogs </span>
+            </div>
+            <div class="bh-stat-card">
+                <span class="bh-stat-num">100%</span>
+                <span class="bh-stat-label">Open Source &amp; Hands-on</span>
+            </div>
+            <div class="bh-stat-card">
+                <span class="bh-stat-num">2+</span>
+                <span class="bh-stat-label">Year Exp..</span>
+            </div>
+            <div class="bh-stat-card">
+                <span class="bh-stat-num">5+</span>
+                <span class="bh-stat-label">Clients</span>
+            </div>
+        </div>
+    </div>
+</section>
+
 
     <!-- social media icons -->
     <div class="social-media">
@@ -248,7 +288,7 @@
     </div>
 
     <div class="star-btn">
-        <a href="https://github.com/sartajpu" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/sartajpage/sartajpage" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-star"></i> Star On Github-Repo.
         </a>
     </div>
@@ -746,7 +786,7 @@
 
                 <div class="footer-divider">|</div>
 
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">
+                <a href="https://github.com/sartajpage" target="_blank" rel="noopener noreferrer" class="footer-credit-link">
                     <i class="fa-brands fa-github footer-credit-icon"></i>
                     <span>GitHub Code</span>
                 </a>
@@ -757,8 +797,28 @@
 
     <script src="tooplate-titan-script.js"></script>
 
-    <!-- Minimal fallback script: handles the mobile nav toggle so the
-         menu works even if tooplate-titan-script.js doesn't define it. -->
+<!-- Pehle Typed.js Library load karein (CDN link) -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<!-- Updated Script -->
+<script>
+  var typed = new Typed('#typing-text', {
+    strings: [
+      'Builder.',
+      'Engineer.',
+      'Problem-Solver.',
+      'Optimizer.'
+    ],
+    typeSpeed: 22,        /* Fast typing speed (jitna kam number, utni teez typing) */
+    backSpeed: 30,        /* Fast erasing speed */
+    backDelay: 2000,      /* Word type hone ke baad 2 seconds rukega */
+    startDelay: 300,      /* Animation start delay */
+    loop: true,           /* Repeat hotarahega */
+    // 👇 यहाँ कर्सर का रंग नीला सेट कर दिया है और डबल कर्सर की समस्या खत्म हो जाएगी
+    // cursorChar: '<span style="color: #3b82f6; font-weight: 700;">|</span>'
+  });
+</script>
+
     
 
 
