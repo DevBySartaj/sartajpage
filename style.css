@@ -225,7 +225,7 @@ nav.scrolled {
     position: absolute;
     top: 100%;
     left: 50%;
-    transform: translateX(-50%) translateY(15px);
+    transform: translateX(-50%) translateY(10px);
 
     width: 150px !important;
     padding: 12px 0 !important;
@@ -235,13 +235,14 @@ nav.scrolled {
     opacity: 0;
     visibility: hidden;
 
-    border-radius: 20px;
-    background: rgba(10, 15, 26, 0.9);
+    background: rgba(77, 77, 77, 0.103);
     backdrop-filter: blur(25px);
 
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--text-primary);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
     transition: 0.3s ease;
+
+    gap: 500px !important;
 }
 
 .nav-dropdown-item:hover .nav-dropdown-menu {
@@ -252,6 +253,7 @@ nav.scrolled {
 .nav-dropdown-menu li {
     width: 100%;
     display: block;
+    margin-bottom: 8px;
 }
 
 .nav-dropdown-menu li a {
@@ -266,6 +268,9 @@ nav.scrolled {
     transition: 0.3s ease;
     width: 90%;
     margin: 0 auto;
+}
+.nav-dropdown-menu li:last-child {
+  margin-bottom: 0;
 }
 
 .nav-dropdown-menu li a:hover {
