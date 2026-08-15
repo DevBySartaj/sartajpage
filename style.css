@@ -781,58 +781,9 @@ body.mobile-nav-lock {
     color: #ffae00;
 }
 
-.download {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
 
-    padding: 0.8rem 1.5rem;
-    border-radius: 50px;
-    background: #ffae00;
-    border: 1px solid transparent;
-    text-decoration: none;
 
-    color: black;
-    font-weight: bold;
-    transition: 0.3s ease;
-    font-size: 18px;
-}
-.download-wrap i{
-    padding: 0 10px;
-}
-.download:hover {
-    background: transparent;
-    border: 1px solid #ffae00;
-    color: #ffae00;
-    transform: translateY(-3px);
-}
 
-.img1 {
-      flex: 1 2 650px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    z-index: 1; /* टेक्स्ट से कम रखा ताकि नाम इसके ऊपर ओवरलैप हो */
-    height: auto;
-    margin-top: -40px; 
-    margin-right: -60px;
-}
-
-.img1 img {
-    width: 120%;
-    max-width: 120%;
-    height: auto;
-    object-fit: cover;
-    display: block;
-    transform: translateY(-40px); /* इमेज को और थोड़ा ऊपर उठाने के लिए */
-    
-}
-.cta-buttons, .stats-section, .download-wrap {
-    position: relative;
-    z-index: 12; /* इमेज की लेयर (z-index: 1) से ऊपर रखने के लिए */
-}
 
 /* @keyframes floatImg {
     0%, 100% { transform: translateY(0px); }
@@ -861,22 +812,21 @@ body.mobile-nav-lock {
     text-decoration: none;
 
     background: white;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid black;
 
 
     font-size: 28px;
     position: relative;
     transition: all 0.3s ease;
+    box-shadow: 5px 5px #ffae00;
 }
 
 .social-media a:hover {
     color: #ffae00;
     background: transparent;
     border: 1px solid #ffae00;
-    transform: translateY(-3px);
-    box-shadow: 5px 5px #ffae00;
+    /* transform: translateY(-3px); */
+    box-shadow: 3.5px 3.5px #ffae00;
 }
 .social-media-logoo{
     width: 69px;
@@ -912,18 +862,19 @@ body.mobile-nav-lock {
     font-weight: 600;
     letter-spacing: 0.05em;
 
-    transition: all 0.3s ease;
+    transition: all 0.1s ease;
 
-    box-shadow: 4px 4px #ffffff;
+    box-shadow: 6px 6px #ffffff;
 }
 
 .star-btn a:hover {
-    transform: translateY(-3px) scale(1.02);
+    /* transform: translateY(-3px) scale(1.02); */
     background: linear-gradient(
         135deg,
         #f87000,
         #ffae00
     ); 
+    box-shadow: 4px 4px #ffffff;
     border: 1px solid black;
 }
 
@@ -1025,8 +976,8 @@ body.mobile-nav-lock {
     justify-content: space-between;
     gap: 30px;
 
-    width: 96% !important;
-    max-width: none !important;
+    width: 94% !important;
+    max-width: 1600px !important;
     margin: 0 auto ;
 
     
@@ -1163,7 +1114,7 @@ body.mobile-nav-lock {
     position: relative;
     overflow: hidden;
 
-    box-shadow: 5px 5px #ffae00;
+    box-shadow: 6px 6px #ffae00;
 }
 .card-top-bar {
     display: flex;
@@ -1174,7 +1125,8 @@ body.mobile-nav-lock {
 }
 /* Card Glow and Lift Effect on Hover */
 .service-card:hover {
-    box-shadow: 5px 5px #ffffff;
+    box-shadow: 3.5px 3.5px #ffffff;
+    transform: translateY(-1px);
 }
 
 /* Tech Icon Glow Styles */
@@ -1294,75 +1246,200 @@ body.mobile-nav-lock {
 /* ==========================================
    FOOTER
 ========================================== */
+/* Base Footer Styling */
+.professional-footer {
+    background-color: #1C1C1C; /* Premium Dark Slate Blue */
+    color: #cbd5e1;
+    /* font-family: 'Segoe UI', Roboto, sans-serif; */
+    padding: 40px 0 0 0;
+    margin-top: 40px;
 
-footer {
-    background: #161616;
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-    width: 100%;
-    margin-top: 80px;
+    border-top:1px solid #64748b9c;
 }
 
-.footer-bottom {
-    width: 90%;
-    max-width: 1400px;
+.footer-container {
+    max-width: 1600px;
     margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 40px;
+
+    width: 90%;
+}
+
+/* Column Elements */
+.footer-column h4 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Underline effect for headers */
+.footer-column h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 30px;
+    height: 2px;
+    background-color: #ffae00; /* Modern Blue Accent */
+}
+
+.footer-logo {
+    color: #ffae00;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #ffffffc0;
+}
+
+
+/* Social Icons */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: #94a3b8;
+    font-size: 1.3rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #ffae00;
+    transform: translateY(-1px);
+}
+
+/* Links Layout */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    /* transition: color 0.3s ease, padding-left 0.3s ease; */
+}
+
+.footer-links a:hover {
+    color: #ffae00;
+    text-decoration: underline;
+    text-decoration-style: unset;
+    text-underline-offset: 4px; /* Line ko text se thoda neeche rakhne ke liye */
+}
+
+
+.getintouchp{
+    margin-bottom: 10px !important;
+}
+.work-us{
+    padding-top: 100px !important;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+.work-us:hover {
+    color: #ffae00;
+    text-decoration: underline;
+    text-decoration-style: unset;
+    text-underline-offset: 4px; /* Line ko text se thoda neeche rakhne ke liye */
+}
+
+
+
+
+
+
+
+
+/* Hire Me Button (CTA) */
+.footer-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffae00;
+    color: black;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    
+    box-shadow: 5px 5px #ffffff;
+}
+
+.footer-cta-btn:hover {
+    box-shadow: 3.5px 3.5px #ffffff;
+}
+
+/* Footer Bottom Area */
+.footer-bottom {
+    background-color: #1C1C1C; /* Darker shading for contrast */
+    padding: 20px 0;
+    border-top: 1px solid #1e293b;
+}
+
+.footer-bottom-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
-}
-
-.footer-copyright {
-    color: var(--text-secondary);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-.footer-credits {
-    display: flex;
-    align-items: center;
     gap: 15px;
 }
 
-.footer-credit-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: black;
+.footer-copyright {
+    font-size: 0.9rem;
+    color: #ffffffa6;
+    margin: 0;
+}
+
+.footer-legal a {
+    color: #ffffffa6;
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 8px 16px;
-    background: linear-gradient(135deg, #ffae00, #f87000);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-
-    transition: all 0.3s ease;
-    box-shadow: 3px 3px #ffffff;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
 }
 
-.footer-credit-link:hover {
-    background: transparent;
-    border-color:rgba(255, 255, 255, 0.363);
-    transform: translateY(-2px);
-    color:white;
+.footer-legal a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-style: unset;
 }
 
-.footer-credit-icon {
-    color: inherit;
-    font-size: 16px;
-    transition: transform 0.3s ease;
+.footer-legal .divider {
+    color: #1e293b;
+    margin: 0 10px;
 }
 
-.footer-credit-link:hover .footer-credit-icon {
-    transform: scale(1.15);
-}
+/* Responsive Grid for Mobile Screens */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 2fr 2fr; /* बाकी सब single column */
+        gap: 20px;
+        padding: 0;
 
-.footer-divider {
-    color:rgba(255, 255, 255, 0.623);
-    font-size: 25px;
+    }
+
+    
 }

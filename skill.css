@@ -467,14 +467,10 @@ body{
     font-weight: 700;
     white-space: nowrap;
     transition: all 0.3s ease;
-    box-shadow: 4px 4px  #ffffff;
+    box-shadow: 5px 5px  #ffffff;
 }
 .cta-redirect-orange-btn:hover {
-    background: transparent;
-    color: white;
-    border-color: #ffae00;
-    transform: translateY(-2px);
-    
+    box-shadow: 3px 3px  #ffffff;
     
 }
 .cta-redirect-orange-btn i {

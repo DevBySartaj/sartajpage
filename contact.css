@@ -114,13 +114,13 @@
    SOCIAL LINKS
 ========================== */
 
-.social-links{
+.social-linkss{
     display: flex;
     flex-wrap: wrap;
     gap: 25px;
 }
 
-.social-links a{
+.social-linkss a{
     padding: 0px;
 
     text-decoration: none;
@@ -136,7 +136,7 @@
     transition: .2s;
 }
 
-.social-links a:hover{
+.social-linkss a:hover{
     transform: translateY(-4px);
 
     /* background: linear-gradient(
@@ -147,7 +147,7 @@
     color: #ffb300;
 
 }
-.social-links a i{
+.social-linkss a i{
     font-size: 40px;
 }
 

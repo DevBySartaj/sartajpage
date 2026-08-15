@@ -103,38 +103,33 @@
     border: 1px solid #ffae00;
     background-color: #ffae00;
     color: #030712;
+    font-weight: bold;
+    box-shadow: 5px 5px #ffffff;
     
 }
 .bh-btn-primary:hover {
-    background-color: white;
-    box-shadow: 5px 5px #ffae00;
-    transform: translate(-3px, -3px);
+    box-shadow: 3.5px 3.5px #ffffff;
+    /* transform: translate(-3px, -3px); */
 }
 .bh-btn-secondary {
     background-color: transparent;
     color: #ffffff;
     border: 1px solid #374151;
+    box-shadow: 5px 5px #ffffff;
 }
 .bh-btn-secondary:hover {
-    background-color: white;
-    color: #030712;
-    border: 1px solid #ffae00;
-    /* आपकी पसंद की सॉलिड शैडो */
-    box-shadow: 5px 5px  #ffae00; 
-    /* बटन को थोड़ा ऊपर और बाईं तरफ उठाने के लिए (3D लुक) */
-    transform: translate(-3px, -3px); 
+
+    box-shadow: 3.5px 3.5px  #ffffff; 
 }
 .bh-btn-outline {
     background-color: transparent;
     color: #ffffff;
     border: 1px solid #374151;
+    box-shadow: 5px 5px  #ffffff; 
+
 }
 .bh-btn-outline:hover {
-   background-color: white;
-    color: #030712;
-    border: 1px solid #ffae00;
-    box-shadow: 5px 5px  #ffae00; 
-    transform: translate(-3px, -3px); 
+    box-shadow: 3.5px 3.5px  #ffffff; 
 }
 
 /* --- गतिशील टाइपिंग टेक्स्ट स्टाइल --- */

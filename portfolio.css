@@ -134,12 +134,14 @@ body{
     box-sizing: border-box;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 
-    box-shadow: 4px 4px #ffae00;
+    box-shadow: 4px 4px #ffffff;
 }
 .portfolio-card-link-wrapper:hover .portfolio-card-github-style {
-    border-color: rgba(255, 123, 0, 0.35) !important; 
+    border-color: #ffae00 !important; 
     background: rgba(255, 255, 255, 0.03) !important;
     transform: translateY(-3px); /* Clean micro vertical floating lift elevation */
+
+    box-shadow: 4px 4px #ffae00;
     
 }
 .repo-card-top {
@@ -223,7 +225,11 @@ body{
     align-items: center;
     justify-content: center;
     padding: 12px 28px;
-    background-color: #ffae00;       
+    background: linear-gradient(
+        135deg,
+        #ffae00,
+        #f87000
+    );       
     color: black !important;     
     text-decoration: none;
     
@@ -234,18 +240,15 @@ body{
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
-    box-shadow: 4px 4px #ffffff;
+    box-shadow: 5px 5px #ffffff;
 }
 .more-projects-btn i {
     margin-left: 10px;
     font-size: 20px;
 }
 .more-projects-btn:hover {
-    background-color: transparent; 
-    border-color: #ffae00;      /* गिटहब का सिग्नेचर हरा रंग */
-    
-    transform: translateY(-2px);    /* बटन हल्का सा ऊपर उठेगा */
-    color: white !important;
+
+    box-shadow: 3.5px 3.5px #ffffff;
 }
 .more-projects-btn:active {
     transform: translateY(0);

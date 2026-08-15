@@ -237,6 +237,7 @@
 .edu-card-outer-wrapper:hover .degree-full-card-v2 {
     border-color: rgba(255, 174, 0, 0.4);
     box-shadow: 4px 4px #ffae00;
+    transform: translateY(-2px);
 }
 .edu-card-outer-wrapper:hover .degree-body {
     color: white; /* Hover par text body chamkegi */
