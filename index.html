@@ -61,7 +61,7 @@
     <!-- =========================
          Favicon
     ========================== -->
-    <link rel="icon" type="image/png" sizes="32x32" href="webdp.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/webdp.png">
 
     <link rel="apple-touch-icon" href="webdp.png">
 
@@ -115,21 +115,33 @@
 
 <body>
 
-    <!-- WEBSITE PRELOADER START -->
-    <!-- <div id="preloader">
-        <div class="preloader-content">
-            <h3 class="preload-welcome">Welcome to this page</h3>
-            <div class="preload-img-box">
-                <img src="sartaz dp.jpeg" alt="Sartaz Profile" class="preload-avatar">
-            </div>
-            <h1 class="preload-name">Sartaj Page</h1>
-            <div class="preload-loader"></div>
-        </div>
-    </div> -->
 
     <!-- वेबसाइट के सबसे ऊपर रहने वाली प्रीलोडर बार -->
     <div id="bh-preloader"></div>
 
+
+<!-- Top Animated Banner -->
+<div id="topBanner" class="top-banner">
+  <div class="banner-content">
+    <!-- LEFT SIDE: DP / Photo -->
+    <div class="dp-wrapper">
+      <img src="/images/webdp.png" alt="DP" class="banner-dp">
+    </div>
+    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <div class="right-content">
+      <div class="banner-text">
+        <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
+       <p>Join the community for cool tech & dev content! 🚀</p>
+      </div>
+      <div class="banner-buttons">
+        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" onclick="hideBanner()" class="btn-sub">
+          Subscribe
+        </a>
+        <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 
     <!-- Navbar -->
@@ -768,8 +780,108 @@
 
 
 
+<section class="support-section" id="support">
+<div class="support-content">
+<div class="support-label">SUPPORT</div>
+<h2>Enjoying my work?</h2>
+<p>If you find my projects, open-source work, and experiments useful, consider supporting DevBySartaj. Your support helps me build better tools, improve existing projects, and keep creating.</p>
+<a href="https://blogdevbysartaj.web.app/work-with-us" class="coffee-button" target="_blank" rel="noopener noreferrer">
+<span class="heart-icon">♡</span>
+<span>Support My Work</span>
+</a>
+<div class="support-feed">
+<div class="support-feed-track" id="supportFeedTrack">
+<div class="support-item">
+<div class="support-avatar avatar-yellow">👨‍💻</div>
+<div class="support-text">
+<div><strong>kunaIstwt supported DevBySartaj</strong><span>• 10m ago</span></div>
+<p>Keep building amazing projects. Your work is really inspiring!</p>
+</div>
+<a href="https://wa.me/919576047407?text=Hello!%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%B8%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4" class="support-source whatsapp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+</div>
+<div class="support-item">
+<div class="support-avatar avatar-green">🚀</div>
+<div class="support-text">
+<div><strong>Alex supported the project</strong><span>• 15m ago</span></div>
+<p>Thanks for sharing your work and making useful tools.</p>
+</div>
+<a href="https://www.instagram.com/devbysartaj/?__pwa=1" class="support-source instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+<i class="fa-brands fa-instagram"></i>
+</a>
+</div>
+<div class="support-item">
+<div class="support-avatar avatar-orange">🧑‍💻</div>
+<div class="support-text">
+<div><strong>Someone supported DevBySartaj</strong><span>• 1m ago</span></div>
+<p>Really enjoying your projects. Keep going!</p>
+</div>
+<a href="mailto:sartajdes54@gmail.com" class="support-source email" title="Email">
+<i class="fa-solid fa-envelope"></i>
+</a>
+</div>
+<div class="support-item">
+<div class="support-avatar avatar-blue">💻</div>
+<div class="support-text">
+<div><strong>Fred supported the work</strong><span>• 2m ago</span></div>
+<p>Your development journey and projects are awesome.</p>
+</div>
+<a href="https://github.com/DevBySartaj" class="support-source github" title="GitHub" target="_blank" rel="noopener noreferrer">
+<i class="fa-brands fa-github"></i>
+</a>
+</div>
+<div class="support-item">
+<div class="support-avatar avatar-pink">💬</div>
+<div class="support-text">
+<div><strong>ernest supported DevBySartaj</strong><span>• 5m ago</span></div>
+<p>Keep creating and sharing more open-source projects!</p>
+</div>
+<a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" class="support-source linkedin" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
 
 
+
+<!-- Dual Opposite Direction Marquees -->
+<div class="marquee-container-double">
+
+  <!-- TOP LINE: Left to Right -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track track-ltr">
+      <div class="marquee-item">Thank you for visiting my portfolio! ✨</div>
+      <div class="marquee-item">Crafting Digital Experiences 🚀</div>
+      <div class="marquee-item">Thank you for visiting my portfolio! ✨</div>
+      <div class="marquee-item">Let's Build Something Amazing Together 🔥</div>
+      <!-- Duplicates for seamless loop -->
+      <div class="marquee-item">Thank you for visiting my portfolio! ✨</div>
+      <div class="marquee-item">Crafting Digital Experiences 🚀</div>
+      <div class="marquee-item">Thank you for visiting my portfolio! ✨</div>
+      <div class="marquee-item">Let's Build Something Amazing Together 🔥</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM LINE: Right to Left -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track track-rtl">
+      <div class="marquee-item">Turning Ideas Into Reality 💡</div>
+      <div class="marquee-item">Available for Freelance & Projects 📩</div>
+      <div class="marquee-item">Turning Ideas Into Reality 💡</div>
+      <div class="marquee-item">Available for Freelance & Projects 📩</div>
+      <!-- Duplicates for seamless loop -->
+      <div class="marquee-item">Turning Ideas Into Reality 💡</div>
+      <div class="marquee-item">Available for Freelance & Projects 📩</div>
+      <div class="marquee-item">Turning Ideas Into Reality 💡</div>
+      <div class="marquee-item">Available for Freelance & Projects 📩</div>
+    </div>
+  </div>
+
+</div>
 
 
 

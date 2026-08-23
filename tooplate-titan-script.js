@@ -340,3 +340,113 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 450); // यह टाइमर पक्का करेगा कि बार 100% तक जाती हुई आँखों को दिखे
         });
     });
+
+
+
+    
+document.addEventListener("DOMContentLoaded",()=>{
+    const banner=document.getElementById("topBanner");
+    if(!banner)return;
+    const STORAGE_KEY="devbysartaj_top_banner_last_shown";
+    const ONE_WEEK=7*24*60*60*1000;
+    const lastShown=localStorage.getItem(STORAGE_KEY);
+    const now=Date.now();
+    if(!lastShown||now-Number(lastShown)>=ONE_WEEK){
+        setTimeout(()=>{
+            banner.classList.add("show");
+            localStorage.setItem(STORAGE_KEY,String(now));
+        },500);
+    }else{
+        banner.classList.remove("show");
+    }
+});
+function hideBanner(){
+    const banner=document.getElementById("topBanner");
+    if(!banner)return;
+    banner.classList.remove("show");
+}
+
+
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const track=document.getElementById("supportFeedTrack");
+    if(!track)return;
+    const originalItems=Array.from(track.children);
+    if(originalItems.length<2)return;
+    const maxVisible=4;
+    const gap=14;
+    const duration=700;
+    const delay=2400;
+    let nextIndex=0;
+    originalItems.forEach(item=>{
+        item.style.position="absolute";
+        item.style.left="0";
+        item.style.right="0";
+        item.style.top="0";
+        item.style.width="100%";
+        item.style.margin="0";
+        item.style.transform="translateY(0) scale(1)";
+        item.style.opacity="1";
+        item.style.transition=`transform ${duration}ms cubic-bezier(.22,.61,.36,1),opacity ${duration}ms ease`;
+    });
+    function getHeight(item){
+        return item.offsetHeight+gap;
+    }
+    function layout(){
+        const cards=Array.from(track.children);
+        cards.forEach((item,i)=>{
+            item.style.transform=`translateY(${i*getHeight(item)}px) scale(1)`;
+            item.style.opacity=i<maxVisible?"1":"0";
+            item.style.zIndex=cards.length-i;
+            item.style.pointerEvents=i===0?"auto":"none";
+        });
+    }
+    function addNext(){
+        const newCard=originalItems[nextIndex].cloneNode(true);
+        nextIndex=(nextIndex+1)%originalItems.length;
+        newCard.style.position="absolute";
+        newCard.style.left="0";
+        newCard.style.right="0";
+        newCard.style.top="0";
+        newCard.style.width="100%";
+        newCard.style.margin="0";
+        newCard.style.opacity="0";
+        newCard.style.transform="translateY(0) scale(.78)";
+        newCard.style.zIndex="999";
+        newCard.style.pointerEvents="none";
+        newCard.style.transition=`transform ${duration}ms cubic-bezier(.22,.61,.36,1),opacity ${duration}ms ease`;
+        track.insertBefore(newCard,track.firstChild);
+        const cards=Array.from(track.children);
+        cards.forEach((item,i)=>{
+            if(item===newCard)return;
+            item.style.transition=`transform ${duration}ms cubic-bezier(.22,.61,.36,1),opacity ${duration}ms ease`;
+            item.style.transform=`translateY(${i*getHeight(item)}px) scale(1)`;
+            item.style.opacity=i<maxVisible?"1":"0";
+            item.style.zIndex=cards.length-i;
+        });
+        requestAnimationFrame(()=>{
+            requestAnimationFrame(()=>{
+                newCard.style.opacity="1";
+                newCard.style.transform="translateY(0) scale(1)";
+                newCard.style.pointerEvents="auto";
+            });
+        });
+        setTimeout(()=>{
+            const cardsNow=Array.from(track.children);
+            if(cardsNow.length>maxVisible){
+                const oldest=cardsNow[cardsNow.length-1];
+                oldest.style.opacity="0";
+                oldest.style.transform=`translateY(${getHeight(oldest)*5}px) scale(1)`;
+                setTimeout(()=>{
+                    if(oldest.parentNode===track){
+                        oldest.remove();
+                    }
+                },duration);
+            }
+        },duration);
+    }
+    layout();
+    setInterval(addNext,delay);
+    window.addEventListener("resize",layout);
+});
