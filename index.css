@@ -6,7 +6,14 @@
     justify-content: center;
     background-color: transparent; /* डार्क नाइट बैकग्राउंड */
     color: #ffffff;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+   
+    /* सभी ब्राउज़र्स और डिवाइसेज पर परफेक्ट, क्लीन और एरियल लुक के लिए */
+    font-family: Arial, Helvetica, sans-serif;
+    
+    /* टेक्स्ट को सभी स्क्रीन पर बिल्कुल शार्प और क्रिस्प दिखाने के लिए */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
    
     top: 110px;
     text-align: center;
@@ -47,13 +54,35 @@
 
 /* मुख्य हेडिंग्स */
 .bh-title {
-    font-size: 5.9rem;
-    font-weight: 800;
-    letter-spacing: -1.5px;
+    font-size: 5.5rem;
+    font-weight: bold;
+    letter-spacing: -2.5px;
     margin: 0;
     line-height: 1.1;
     
 }
+/* आपकी मुख्य हेडिंग के अंदर जो "DevBySartaj" वाला span टैग है */
+.bh-title span {
+    color: #ffae00; /* आपका मौजूदा पीला कलर */
+    font-weight: bold; /* लेटर को थोड़ा और बोल्ड किया ताकि ग्लो अच्छा दिखे */
+
+    font-size: 6rem;
+    
+    text-shadow: 0 0 4px #ffae00;
+
+    /* स्मूथ ट्रांजिशन - अगर आप चाहें तो इसे होवर पर भी ट्रिगर कर सकते हैं */
+    transition: text-shadow 0.3s ease-in-out;
+}
+
+/* (ऑप्शनल) अगर आप चाहते हैं कि जब कोई इस पर माउस ले जाए तो चमक और बढ़ जाए */
+/* .bh-title:hover span {
+    text-shadow: 
+        0 0 6px #ffae00,
+        0 0 20px #ffae00,
+        0 0 45px rgba(255, 174, 0, 0.6),
+        0 0 70px rgba(255, 174, 0, 0.3);
+} */
+
 .bh-subtitle {
     font-size: 30px;
     font-weight: 600;
@@ -118,7 +147,7 @@
     box-shadow: 5px 5px #ffffff;
 }
 .bh-btn-secondary:hover {
-
+    background-color: #ffffff13;
     box-shadow: 3.5px 3.5px  #ffffff; 
 }
 .bh-btn-outline {
@@ -130,6 +159,7 @@
 }
 .bh-btn-outline:hover {
     box-shadow: 3.5px 3.5px  #ffffff; 
+    background-color: #ffffff13;
 }
 
 /* --- गतिशील टाइपिंग टेक्स्ट स्टाइल --- */
@@ -291,7 +321,10 @@
 /* 📱 बहुत छोटी मोबाइल स्क्रीन के लिए (Extra Small Devices) */
 @media (max-width: 400px) {
     .bh-title {
-        font-size: 2.2rem;
+        font-size: 2.4rem;
+    }
+    .bh-title span{
+        font-size: 50px;
     }
     .bh-subtitle {
         font-size: 17px;

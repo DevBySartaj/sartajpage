@@ -24,9 +24,15 @@ body,html {
     color: #ffffff;
     margin: 0;
     padding: 0;
-     font-family: 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* सभी ब्राउज़र्स और डिवाइसेज पर परफेक्ट, क्लीन और एरियल लुक के लिए */
+    font-family: Arial, Helvetica, sans-serif;
+    
+    /* टेक्स्ट को सभी स्क्रीन पर बिल्कुल शार्प और क्रिस्प दिखाने के लिए */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
     width: 100%;
     /* overflow-x: hidden; */
 }
@@ -128,13 +134,20 @@ nav.scrolled {
     transition: 0.3s ease;
 }
 
+@font-face {
+    font-family: "Poppins Fallback";
+    src: local("Arial"); /* अगर पोपिन्स लोड होने में 0.1 सेकंड की भी देरी करे, तो यह एरियल को चुन लेगा */
+    ascent-override: 105%; /* यह एरियल की हाइट को पोपिन्स जैसी बना देता है */
+    descent-override: 35%;
+    line-gap-override: 0%;
+}
 
 .logo-text {
     /* Arial हर डिवाइस में पहले से होता है, इसलिए यह बिना इंटरनेट के तुरंत लोड होगा */
-    font-family: Arial, Helvetica, sans-serif !important;
-    font-size: 26px;
+    font-family: 'Poppins', 'Poppins Fallback', Arial, sans-serif !important;
+    font-size: 25px;
     font-weight: 800 !important; /* एक्स्ट्रा ब्लैक/बोल्ड लुक */
-    letter-spacing: -1px; /* अक्षरों को पास लाकर प्रीमियम लुक के लिए */
+    letter-spacing: 0.5px; /* अक्षरों को पास लाकर प्रीमियम लुक के लिए */
 
     /* आपका टेक्स्ट क्लिप इफेक्ट */
     background: #ffffff;
