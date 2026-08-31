@@ -299,3 +299,107 @@
 }
 
 
+
+
+
+/* मुख्य ट्रिगर रैपर - जो टेक्स्ट को सेंटर में रखता है */
+.bh-trigger-wrapper {
+    position: relative;
+    display: inline-flex; /* यह टेक्स्ट की चौड़ाई के बराबर सिमट जाता है */
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    overflow: visible;
+
+}
+
+/* आपकी मुख्य हेडलाइन */
+
+
+/* कार्ड्स की डिफ़ॉल्ट स्थिति: सेंटर में छिपे हुए (Opacity: 0) */
+.bh-side-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    position: absolute;
+    top: 0; /* कार्ड्स को टेक्स्ट के बिल्कुल टॉप से एलाइन करने के लिए 50% से 0 किया */
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+    /* विजिबिलिटी और मोशन के लिए स्मूथ ट्रांजिशन - translateY हटा दिया गया है */
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+}
+
+/* लेफ्ट侧 के कार्ड्स - डिफ़ॉल्ट रूप से सेंटर में */
+.bh-left-cards {
+    right: 100%; /* टेक्स्ट के शुरुआती अक्षर 'W' के पास */
+    transform: translate(100%, 0) scale(0.5); /* सेंटर में दबा हुआ (Y एक्सिस हटा दिया) */
+}
+
+/* राइट साइड के कार्ड्स - डिफ़ॉल्ट रूप से सेंटर में */
+.bh-right-cards {
+    left: 100%; /* टेक्स्ट के आखिरी अक्षर 'j' के पास */
+    transform: translate(-100%, 0) scale(0.5); /* सेंटर में दबा हुआ (Y एक्सिस हटा दिया) */
+    align-items: flex-end;
+}
+
+/* सिंगल कार्ड/पिल की सुंदर स्टाइलिंग */
+.bh-card {
+    /* 1. पैडिंग बढ़ाएं (इससे कार्ड के अंदर की स्पेस बढ़ेगी और कार्ड बड़ा दिखेगा) */
+    padding: 20px; /* पहले 10px 18px था */
+    
+    /* 2. फॉन्ट साइज बढ़ाएं (इससे कार्ड का टेक्स्ट बड़ा हो जाएगा) */
+    font-size: 1.2rem; /* पहले 1.2rem था, इसे आप 1.5rem भी कर सकते हैं */
+    
+    border-radius: 0px; /* बड़े साइज के हिसाब से कोनों को थोड़ा और घुमावदार किया */
+    font-weight: 700; /* टेक्स्ट को और बोल्ड (मोटा) किया */
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* टेक्स्ट और आइकन के बीच की दूरी बढ़ाई */
+    box-shadow: 4px 4px #ffffff9f; /* शैडो को भी थोड़ा बड़ा किया */
+    transform: rotate(var(--rot));
+    color: #fff;
+
+}
+
+.bh-card i {
+    font-size: 1.3rem; /* पहले 1.15rem या छोटा था */
+}
+
+/* ===================================================
+   HOVER EFFECTS (होवर करने पर टॉप से एलाइन होकर बाहर निकलेंगे)
+   =================================================== */
+   
+/* लेफ्ट कार्ड्स: 'W' के टॉप से शुरू होकर 100px बाएँ (-100px) जाकर रुकेंगे */
+.bh-trigger-wrapper.reveal-cards .bh-left-cards {
+    opacity: 1;
+    transform: translate(-50px, 0) scale(1); /* Y-axis को 0 रखा ताकि टॉप लाइन न बिगड़े */
+    pointer-events: auto;
+}
+
+/* राइट कार्ड्स: 'j' के टॉप से शुरू होकर 100px दाएँ (100px) जाकर रुकेंगे */
+.bh-trigger-wrapper.reveal-cards .bh-right-cards {
+    opacity: 1;
+    transform: translate(40px, 0) scale(1); /* Y-axis को 0 रखा ताकि टॉप लाइन न बिगड़े */
+    pointer-events: auto;
+}
+
+/* कार्ड्स के सुंदर कलर्स */
+.p-purple { background-color: #8a2be2; }
+.p-yellow { background-color: #e5a900; color: #000 !important; }
+.p-magenta { background-color: #ba00ba; }
+.p-green { background-color: #008744; }
+.p-blue-purple { background-color: #5c5cff; }
+.p-blue { background-color: #007acc; }
+.p-orange { background-color: #ff5722; }
+.p-light-yellow { background-color: #ffcc00; color: #000 !important; }
+
+/* मोबाइल और टैबलेट पर ओवरलैपिंग रोकने के लिए */
+@media (max-width: 1024px) {
+    .bh-side-cards {
+        display: none !important;
+    }
+}
+
