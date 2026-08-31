@@ -328,6 +328,7 @@
     pointer-events: none;
     /* विजिबिलिटी और मोशन के लिए स्मूथ ट्रांजिशन - translateY हटा दिया गया है */
     transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+    
 }
 
 /* लेफ्ट侧 के कार्ड्स - डिफ़ॉल्ट रूप से सेंटर में */
