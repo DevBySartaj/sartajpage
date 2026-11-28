@@ -37,9 +37,9 @@
 
     <meta property="og:url" content="https://www.sartajpage.site/">
 
-    <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image" content="https://www.sartajpage.site/images/webdp.png">
 
-    <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image:secure_url" content="https://www.sartajpage.site/images/webdp.png">
 
     <meta property="og:image:width" content="1200">
 
@@ -56,7 +56,7 @@
 
     <meta name="twitter:description" content="Official portfolio of Sartaj Ali. Explore my projects, education, expertise, experience and contact information.">
 
-    <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
+    <meta name="twitter:image" content="https://www.sartajpage.site/images/webdp.png">
 
     <!-- =========================
          Favicon
@@ -92,6 +92,11 @@
     <link rel="stylesheet" href="index.css">
 
     <!-- =========================
+         Theme Controller (First load defaults to light mode)
+    ========================== -->
+    <script src="theme.js"></script>
+
+    <!-- =========================
          Schema.org
     ========================== -->
     <script type="application/ld+json">
@@ -101,7 +106,7 @@
       "name":"Sartaj Ali",
       "alternateName":"Sartaj Page",
       "url":"https://www.sartajpage.site/",
-      "image":"https://www.sartajpage.site/webdp.png",
+      "image":"https://www.sartajpage.site/images/webdp.png",
       "jobTitle":"Creative Developer & Designer",
       "description":"Creative Developer, Web Designer, UI/UX Enthusiast and Tech Learner.",
       "sameAs":[
@@ -144,11 +149,7 @@
 <!-- Top Animated Banner -->
 <div id="topBanner" class="top-banner">
   <div class="banner-content">
-    <!-- LEFT SIDE: DP / Photo -->
-    <div class="dp-wrapper">
-      <img src="/images/webdp.png" alt="DP" class="banner-dp">
-    </div>
-    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <!-- LEFT SIDE: Text + Buttons (Stacked) -->
     <div class="right-content">
       <div class="banner-text">
         <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
@@ -161,6 +162,10 @@
         <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
       </div>
     </div>
+    <!-- RIGHT SIDE: User's DP image -->
+    <div class="dp-wrapper">
+      <img src="images/main.png" alt="DevBySartaj" class="banner-dp">
+    </div>
   </div>
 </div>
 
@@ -170,8 +175,8 @@
         <div class="nav-container">
 
             <a href="index.html" class="logo">
-                <img class="hi-logo" src="/images/1f44b.gif" alt="Waving hand">
-                <span class="logo-text">DevBySartaj /></span>
+                <img class="hi-logo" src="images/1f44b.gif" alt="Waving hand">
+                <span class="logo-text">DevBySartaj &lt;/&gt;</span>
             </a>
 
             <ul class="nav-links">
@@ -192,16 +197,26 @@
                     </ul>
                 </li>
 
-                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li class="nav-theme-item">
+                    <button id="themeToggleDesktop" class="theme-toggle-btn desktop-theme-btn" aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-mobile-actions">
+                <button id="themeToggleMobile" class="theme-toggle-btn mobile-theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -214,7 +229,7 @@
             <li><a href="jorney.html">Experience</a></li>
             <li><a href="portfolio.html">Some Projects</a></li>
             <li><a href="opensource.html">Open Source Core</a></li>
-            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -252,50 +267,22 @@
     <div class="bh-overlay"></div>
 
     <div class="bh-container">
+        <div class="hero-split-wrapper">
+        <div class="hero-left-content">
         <!-- छोटा कोडिंग टैग/बैज जो सबसे ऊपर है -->
         <div class="bh-badge-wrapper">
             <span class="bh-badge">"Explore My Personal <strong>Portfolio</strong>, Codebases &amp; Projects"</span>
         </div>
 
+        <!-- मुख्य हेडलाइन कंटेनर -->
+        <div class="bh-trigger-wrapper">
+            <!-- आपकी मौजूदा मुख्य हेडलाइन -->
+            <h1 class="bh-title">Welcome to <span>DevBySartaj</span></h1>
+        </div>
 
-
-
-<!-- मुख्य हेडलाइन कंटेनर -->
-<div class="bh-trigger-wrapper">
-    
-    <!-- LEFT SIDE CARDS (OS Research & Low-Level Foundations) -->
-    <div class="bh-side-cards bh-left-cards">
-        <div class="bh-card p-purple" style="--rot: -12deg;"><i class="fa-solid fa-flask"></i> O.Sys. Exploration...</div>
-        <div class="bh-card p-yellow" style="--rot: -5deg;"><i class="fa-solid fa-microchip"></i> Kernel Engineering...</div>
-        <div class="bh-card p-magenta" style="--rot: -8deg;"><i class="fa-solid fa-terminal"></i> Low-Level C / ASM...</div>
-        <div class="bh-card p-green" style="--rot: -3deg;"><i class="fa-solid fa-layer-group"></i> Bare-Metal Booting...</div>
-    </div>
-
-    <!-- आपकी मौजूदा मुख्य हेडलाइन -->
-    <h1 class="bh-title">Welcome to <span style="color: #ffae00;">DevBySartaj</span></h1>
-    
-    <!-- RIGHT SIDE CARDS (AI, Math & Compiler Foundations) -->
-    <div class="bh-side-cards bh-right-cards">
-        <div class="bh-card p-blue-purple" style="--rot: 10deg;"><i class="fa-solid fa-brain"></i> LLM Core Mechanics...</div>
-        <div class="bh-card p-blue" style="--rot: 5deg;"><i class="fa-solid fa-laptop-code"></i> Deep Learning Labs...</div>
-        <div class="bh-card p-orange" style="--rot: 8deg;"><i class="fa-solid fa-code-branch"></i> Compiler Principles...</div>
-        <div class="bh-card p-light-yellow" style="--rot: -4deg;"><i class="fa-solid fa-square-root-variable"></i> Mathametics Tech / AI...</div>
-    </div>
-
-</div>
-
-
-
-
-
-
-
-       <!-- Main Heading -->
-        <!-- <h1 class="bh-title">Welcome to <span style="color: #ffae00;">DevBySartaj</span></h1> -->
-        
         <!-- Typing Subheading -->
         <h2 class="bh-subtitle">
-        Creative Developer, Designer &amp; <span id="typing-text"></span>
+        Creative Developer, Designer &amp; <br><span id="typing-text"></span>
         </h2>
 
         <!-- छोटा विवरण/पैराग्राफ -->
@@ -307,11 +294,40 @@
         <div class="bh-actions">
             <a href="portfolio.html" class="bh-btn bh-btn-primary">View My Work</a>
             <a href="contact.html" class="bh-btn bh-btn-secondary"><i class="fa-solid fa-comment"></i>Let's Talk</a>
-            <a href="https://blogdevbysartaj.web.app/html/blogpage01" class="bh-btn bh-btn-outline"><i class="fa-solid fa-desktop"></i>Read Blogs..</a>
+            <a href="https://blogdevbysartaj.web.app/html/blogpage01" class="bh-btn bh-btn-outline" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i>Read Blogs..</a>
          <!-- target="_blank" से नए टैब में खुलेगा, और download हटाने से पहले दिखाई देगा -->
-        <a href="raja declartion.pdf" target="_blank" class="bh-btn bh-btn-outline">
+        <a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer" class="bh-btn bh-btn-outline">
             <i class="fa-solid fa-download"></i> Download Resume
         </a>
+
+        </div>
+        </div>
+
+        <!-- RIGHT SIDE: Portrait + PORTFOLIO Backdrop + Floating Domain Cards -->
+        <div class="hero-right-showcase">
+            <div class="hero-portrait-stage">
+                <div class="hero-portrait-watermark" aria-hidden="true">PORTFOLIO</div>
+                <div class="hero-portrait-glow" aria-hidden="true"></div>
+                <div class="hero-portrait-ring" aria-hidden="true"></div>
+                <img src="images/portfilo_image_dev3.png" alt="Sartaj Ali - DevBySartaj" class="hero-portrait-img">
+            </div>
+
+            <!-- LEFT SIDE CARDS (OS Research & Low-Level Foundations) -->
+            <!-- <div class="bh-side-cards bh-left-cards">
+                <div class="bh-card p-purple" style="--rot: -7deg;"><i class="fa-solid fa-flask"></i> O.Sys. Exploration...</div>
+                <div class="bh-card p-yellow" style="--rot: -3deg;"><i class="fa-solid fa-microchip"></i> Kernel Engineering...</div>
+                <div class="bh-card p-magenta" style="--rot: -5deg;"><i class="fa-solid fa-terminal"></i> Low-Level C / ASM...</div>
+                <div class="bh-card p-green" style="--rot: -2deg;"><i class="fa-solid fa-layer-group"></i> Bare-Metal Booting...</div>
+            </div> -->
+
+            <!-- RIGHT SIDE CARDS (AI, Math & Compiler Foundations) -->
+            <!-- <div class="bh-side-cards bh-right-cards">
+                <div class="bh-card p-blue-purple" style="--rot: 6deg;"><i class="fa-solid fa-brain"></i> LLM Core Mechanics...</div>
+                <div class="bh-card p-blue" style="--rot: 3deg;"><i class="fa-solid fa-laptop-code"></i> Deep Learning Labs...</div>
+                <div class="bh-card p-orange" style="--rot: 5deg;"><i class="fa-solid fa-code-branch"></i> Compiler Principles...</div>
+                <div class="bh-card p-light-yellow" style="--rot: -3deg;"><i class="fa-solid fa-square-root-variable"></i> Mathematics Tech / AI...</div>
+            </div> -->
+        </div>
 
         </div>
 
@@ -341,15 +357,15 @@
     <!-- social media icons -->
     <div class="social-media">
         <a href="https://github.com/sartajpu" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <img class="social-media-logoo" src="/images/github logo.jpeg" alt=""></a>
+            <img class="social-media-logoo" src="images/github logo.jpeg" alt="GitHub"></a>
         <a href="https://www.instagram.com/saru.des_n2m/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <img class="social-media-logoo" src="/images/instagram logo.jpg" alt=""></a>
+            <img class="social-media-logoo" src="images/instagram logo.jpg" alt="Instagram"></a>
         <a href="https://www.youtube.com/@Saru-des.n2m" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <img class="social-media-logoo" src="/images/tyoutube logo.jpg" alt=""></a>
+            <img class="social-media-logoo" src="images/tyoutube logo.jpg" alt="YouTube"></a>
         <a href="https://wa.me/919576047407?text=Hello!%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%B8%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <img class="social-media-logoo" src="/images/whatsapp logo.jpg" alt=""></a>
+            <img class="social-media-logoo" src="images/whatsapp logo.jpg" alt="WhatsApp"></a>
         <a href="https://www.linkedin.com/in/sartaz-ali-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <img class="social-media-logoo" src="/images/linkedin logo.jpg" alt=""></a>
+            <img class="social-media-logoo" src="images/linkedin logo.jpg" alt="LinkedIn"></a>
     </div>
 
     <div class="star-btn">
@@ -367,7 +383,7 @@
 <!-- What I Do Section (Operating System & Systems Engineering Layout) -->
 <section class="What-i-do">
     <div class="ido-conatainer">
-        <h1 class="naames">// Operating System (Os)</h1>
+        <h2 class="naames">// Operating System (OS)</h2>
 
         <div class="os-layout-wrapper">
             
@@ -381,30 +397,30 @@
                         <span class="logo-text-flag">C Lang</span>
                     </div>
                     <!-- 2 -->
-                    <div class="logo-item" title="C++ ">
+                    <div class="logo-item" title="C++">
                         <div class="logo-bg-shape">
-                            <img src="images/c++-96.png" alt="C" class="tech-svg-logo">
+                            <img src="images/c++-96.png" alt="C++" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">C++</span>
                     </div>
                     <!-- 3 -->
                     <div class="logo-item" title="Assembly">
                         <div class="logo-bg-shape">
-                            <img src="images/assembly-48.png" alt="C" class="tech-svg-logo">
+                            <img src="images/assembly-48.png" alt="Assembly" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">Assembly</span>
                     </div>
                     <!-- 4 -->
-                    <div class="logo-item" title="Kernal-">
+                    <div class="logo-item" title="Kernel">
                         <div class="logo-bg-shape">
-                            <img width="80px" src="https://cdn-icons-png.flaticon.com/512/10042/10042426.png" alt="C" class="tech-svg-logo">
+                            <img src="images/kernel-64.png" alt="Kernel" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">Kernel</span>
                     </div>
                     <!-- 6 -->
                     <div class="logo-item" title="Linux">
                         <div class="logo-bg-shape">
-                            <img src="images/linux-96.png" alt="C" class="tech-svg-logo">
+                            <img src="images/linux-96.png" alt="Linux" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">Linux</span>
                     </div>
@@ -470,37 +486,37 @@
 
 <section class="What-i-do">
     <div class="ido-conatainer">
-        <h1 class="naames"> // Full Stack Development</h1>
+        <h2 class="naames">// Full Stack Development</h2>
 
         <div class="os-layout-wrapper reverse">
             
             <div class="logos-image">
                 <div class="all-logo-box">
                     <!-- 1 -->
-                    <div class="logo-item" title="html">
+                    <div class="logo-item" title="HTML5">
                         <div class="logo-bg-shape">
-                            <img src="images/html-5-96.png" alt="html5" class="tech-svg-logo">
+                            <img src="images/html-5-96.png" alt="HTML5" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">HTML5</span>
                     </div>
                     <!-- 2 -->
                     <div class="logo-item" title="CSS3">
                         <div class="logo-bg-shape">
-                            <img src="images/css3-96.png" alt="css" class="tech-svg-logo">
+                            <img src="images/css3-96.png" alt="CSS3" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">CSS3</span>
                     </div>
                     <!-- 3 -->
-                    <div class="logo-item" title="js">
+                    <div class="logo-item" title="JavaScript">
                         <div class="logo-bg-shape">
-                            <img src="images/javascript-96.png" alt="javaScript" class="tech-svg-logo">
+                            <img src="images/javascript-96.png" alt="JavaScript" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">javaScript</span>
+                        <span class="logo-text-flag">JavaScript</span>
                     </div>
                     <!-- 4 -->
-                    <div class="logo-item" title="python3">
+                    <div class="logo-item" title="Python3">
                         <div class="logo-bg-shape">
-                            <img src="images/python-96.png" alt="python" class="tech-svg-logo">
+                            <img src="images/python-96.png" alt="Python" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">Python3</span>
                     </div>
@@ -521,7 +537,7 @@
                 </div>
                  
                 <div class="services-image-box">
-                    <img src="images/Programming-amico.svg" alt="Sartaz Operating System Code Graphic">    
+                    <img src="images/Programming-amico.svg" alt="Full Stack Development Graphic">    
                 </div>
             </div>
 
@@ -566,7 +582,7 @@
                         Using Python for backend development, automation,
                         problem-solving, and building scalable web application logic.
                     </p>
-                    <div class="service-tag">Core Subsystems</div>
+                    <div class="service-tag">Python • Automation</div>
                 </div>
 
                 <div class="service-card">
@@ -580,7 +596,7 @@
                         Currently learning MySQL and MongoDB to build efficient,
                         secure, and complete full-stack web applications.
                     </p>
-                    <div class="service-tag">Initial Boot</div>
+                    <div class="service-tag">MySQL • MongoDB</div>
                 </div>
 
             </div>
@@ -590,7 +606,7 @@
 
 <section class="What-i-do">
     <div class="ido-conatainer">
-        <h1 class="naames"> // Backend & Cloud Services</h1>
+        <h2 class="naames">// Backend & Cloud Services</h2>
 
         <div class="os-layout-wrapper ">
             
@@ -599,28 +615,28 @@
                     <!-- 1 -->
                     <div class="logo-item" title="Supabase DB">
                         <div class="logo-bg-shape">
-                            <img src="images/supabase-logo-icon.png" alt="html" class="tech-svg-logo">
+                            <img src="images/supabase-logo-icon.png" alt="Supabase" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">suparbase</span>
+                        <span class="logo-text-flag">Supabase</span>
                     </div>
                     <!-- 2 -->
                     <div class="logo-item" title="Firebase">
                         <div class="logo-bg-shape">
-                            <img src="images/firebase-console-96.png" alt="firebase" class="tech-svg-logo">
+                            <img src="images/firebase-console-96.png" alt="Firebase" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">firebase</span>
+                        <span class="logo-text-flag">Firebase</span>
                     </div>
                     <!-- 3 -->
-                    <div class="logo-item" title="github">
+                    <div class="logo-item" title="GitHub Pages">
                         <div class="logo-bg-shape">
-                            <img src="images/github-961.png" alt="github" class="tech-svg-logo">
+                            <img src="images/github-961.png" alt="GitHub Pages" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">github-page</span>
+                        <span class="logo-text-flag">GitHub Pages</span>
                     </div>
                     <!-- 4 -->
-                    <div class="logo-item" title="netlify">
+                    <div class="logo-item" title="Netlify">
                         <div class="logo-bg-shape">
-                            <img src="images/netlify-96.png" alt="netlify" class="tech-svg-logo">
+                            <img src="images/netlify-96.png" alt="Netlify" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">Netlify</span>
                     </div>
@@ -641,7 +657,7 @@
                 </div>
                  
                 <div class="services-image-box">
-                    <img src="images/SERVER.svg" alt="Sartaz Operating System Code Graphic">    
+                    <img src="images/SERVER.svg" alt="Backend and Cloud Infrastructure Graphic">    
                 </div>
             </div>
 
@@ -700,7 +716,7 @@
                         Exploring core cloud services across Amazon Web Services (AWS) and Google Cloud Platform (GCP) to launch 
                         virtual environments, manage networks, and scale modern web systems.
                     </p>
-                    <div class="service-tag">Initial Boot</div>
+                    <div class="service-tag">AWS • GCP</div>
                 </div>
 
             </div>
@@ -711,7 +727,7 @@
 
 <section class="What-i-do">
     <div class="ido-conatainer">
-        <h1 class="naames">// UI/UX & Graphic Design</h1>
+        <h2 class="naames">// UI/UX & Graphic Design</h2>
 
         <div class="os-layout-wrapper reverse">
             
@@ -725,16 +741,16 @@
                         <span class="logo-text-flag">Photoshop</span>
                     </div>
                     <!-- 2 -->
-                    <div class="logo-item" title="adobe-xd">
+                    <div class="logo-item" title="Adobe XD">
                         <div class="logo-bg-shape">
-                            <img src="images/adobe-xd.png" alt="adobe-xd" class="tech-svg-logo">
+                            <img src="images/adobe-xd.png" alt="Adobe XD" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">adobe-xd</span>
+                        <span class="logo-text-flag">Adobe XD</span>
                     </div>
                     <!-- 3 -->
-                    <div class="logo-item" title="illustrater">
+                    <div class="logo-item" title="Illustrator">
                         <div class="logo-bg-shape">
-                            <img src="images/Adobe_Illustrator_CC_icon.svg.png" alt="Adobe_Illustrator" class="tech-svg-logo">
+                            <img src="images/Adobe_Illustrator_CC_icon.svg.png" alt="Adobe Illustrator" class="tech-svg-logo">
                         </div>
                         <span class="logo-text-flag">Illustrator</span>
                     </div>
@@ -746,23 +762,23 @@
                         <span class="logo-text-flag">Figma</span>
                     </div>
                     <!-- 6 -->
-                    <div class="logo-item" title="corelDraw">
+                    <div class="logo-item" title="CorelDRAW">
                         <div class="logo-bg-shape">
-                            <img src="images/coreldraw-seeklogo.png" alt="corelDraw" class="tech-svg-logo">
+                            <img src="images/coreldraw-seeklogo.png" alt="CorelDRAW" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">corelDraw</span>
+                        <span class="logo-text-flag">CorelDRAW</span>
                     </div>
                     <!-- 7 -->
-                    <div class="logo-item" title="flexiSign">
+                    <div class="logo-item" title="FlexiSign Pro">
                         <div class="logo-bg-shape">
-                            <img src="images/flexi.png" alt="flexiSign" class="tech-svg-logo">
+                            <img src="images/flexi.png" alt="FlexiSign Pro" class="tech-svg-logo">
                         </div>
-                        <span class="logo-text-flag">flexiSign Pro</span>
+                        <span class="logo-text-flag">FlexiSign Pro</span>
                     </div>
                 </div>
                  
                 <div class="services-image-box">
-                    <img src="images/UIUX.svg" alt="Sartaz Operating System Code Graphic">    
+                    <img src="images/UIUX.svg" alt="UI/UX and Graphic Design Graphic">    
                 </div>
             </div>
 
@@ -950,8 +966,8 @@
 
             <div class="social-links">
                 <a href="https://github.com/DevBySartaj" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" aria-label="https://www.instagram.com/devbysartaj/?__pwa=1"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/devbysartaj/?__pwa=1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
         </div>
 
@@ -960,10 +976,10 @@
             <h4>Quick Links</h4>
             <ul class="footer-links">
                 <li><a href="https://blogdevbysartaj.web.app/about" target="_blank" rel="noopener noreferrer">About Me</a></li>
-                <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="portfolio.html">Projects</a></li>
+                <li><a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="https://blogdevbysartaj.web.app/html/blogpage01" target="_blank" rel="noopener noreferrer">Blogs-page</a></li>
-                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank">My Gear</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank" rel="noopener noreferrer">My Gear</a></li>
             </ul>
         </div>
 
@@ -972,7 +988,7 @@
             <h4>Services</h4>
             <ul class="footer-links">
                 <li><a href="index.html">Full-Stack Development</a></li>
-                <li><a href="index.html">UI/UX & Graphic Design</a></li>
+                <li><a href="index.html">UI/UX &amp; Graphic Design</a></li>
                 <li><a href="index.html">Software Development</a></li>
             </ul>
 
@@ -982,9 +998,9 @@
         <div class="footer-column contact-info">
             <h4>Get In Touch</h4>
             <p class="getintouchp">Have a project in mind? Let's collaborate.</p>
-            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank">Work With Us</a>
+            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank" rel="noopener noreferrer">Work With Us</a>
             <br>
-            <a href="mailto:sartjpu54@gmail.com" target="_blank" class="footer-cta-btn">
+            <a href="mailto:sartajpu54@gmail.com" class="footer-cta-btn">
                 <i class="fa-solid fa-envelope"></i> Hire Me
             </a>
         </div>
@@ -993,7 +1009,7 @@
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
         <div class="footer-bottom-container">
-            <p class="footer-copyright">© 2026 Sartaz Page. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 Sartaj Page. All rights reserved.</p>
             <div class="footer-legal">
                 <a href="#privacy">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -1006,11 +1022,10 @@
 
 
 
-<script src="tooplate-titan-script.js"></script>
+<script src="main.js"></script>
 <script src="index.js"></script>
 
 <!-- Pehle Typed.js Library load karein (CDN link) -->
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
 <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
 <!-- Updated Script -->
 <script>

@@ -21,7 +21,7 @@
 
     <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link rel="canonical" href="https://www.sartajpage.site/experience.html">
+    <link rel="canonical" href="https://www.sartajpage.site/jorney.html">
 
     <!-- =========================
          Theme
@@ -39,10 +39,10 @@
 
     <meta property="og:description" content="Explore the professional experience, internships, freelance work, projects, and career journey of Sartaj Ali.">
 
-    <meta property="og:url" content="https://www.sartajpage.site/experience.html">
+    <meta property="og:url" content="https://www.sartajpage.site/jorney.html">
 
-    <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
-    <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image" content="https://www.sartajpage.site/images/webdp.png">
+    <meta property="og:image:secure_url" content="https://www.sartajpage.site/images/webdp.png">
     <meta property="og:image:alt" content="Experience | Sartaj Page">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -57,9 +57,9 @@
 
     <meta name="twitter:description" content="Explore the professional experience, internships, freelance work, projects, and career journey of Sartaj Ali.">
 
-    <meta name="twitter:url" content="https://www.sartajpage.site/experience.html">
+    <meta name="twitter:url" content="https://www.sartajpage.site/jorney.html">
 
-    <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
+    <meta name="twitter:image" content="https://www.sartajpage.site/images/webdp.png">
 
     <meta name="twitter:image:alt" content="Experience | Sartaj Page">
 
@@ -87,6 +87,11 @@
     <link rel="stylesheet" href="jornay.css">
 
     <!-- =========================
+         Theme Controller
+    ========================== -->
+    <script src="theme.js"></script>
+
+    <!-- =========================
          Font Awesome
     ========================== -->
     <link rel="stylesheet"
@@ -102,7 +107,7 @@
       "@context":"https://schema.org",
       "@type":"WebPage",
       "name":"Experience | Sartaj Page",
-      "url":"https://www.sartajpage.site/experience.html",
+      "url":"https://www.sartajpage.site/jorney.html",
       "description":"Explore the professional experience, internships, freelance work, projects, and career journey of Sartaj Ali.",
       "isPartOf":{
         "@type":"WebSite",
@@ -114,9 +119,9 @@
         "name":"Sartaj Ali",
         "alternateName":"Sartaj Page",
         "url":"https://www.sartajpage.site/",
-        "image":"https://www.sartajpage.site/webdp.png",
+        "image":"https://www.sartajpage.site/images/webdp.png",
         "sameAs":[
-          "https://www.sartazpage.web.app/"
+          "https://sartajpage.web.app/"
         ]
       }
     }
@@ -152,22 +157,22 @@
     <!-- Top Animated Banner -->
 <div id="topBanner" class="top-banner">
   <div class="banner-content">
-    <!-- LEFT SIDE: DP / Photo -->
-    <div class="dp-wrapper">
-      <img src="/images/webdp.png" alt="DP" class="banner-dp">
-    </div>
-    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <!-- LEFT SIDE: Text + Buttons (Stacked) -->
     <div class="right-content">
       <div class="banner-text">
         <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
        <p>Join the community for cool tech & dev content! 🚀</p>
       </div>
       <div class="banner-buttons">
-        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" onclick="hideBanner()" class="btn-sub">
+        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" rel="noopener noreferrer" onclick="hideBanner()" class="btn-sub">
           Subscribe
         </a>
         <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
       </div>
+    </div>
+    <!-- RIGHT SIDE: User's DP image -->
+    <div class="dp-wrapper">
+      <img src="images/main.png" alt="DevBySartaj" class="banner-dp">
     </div>
   </div>
 </div>
@@ -178,7 +183,7 @@
 
             <a href="index.html" class="logo">
                 <img class="hi-logo" src="images/1f44b.gif" alt="Waving hand">
-                <span class="logo-text">DevBySartaj /></span>
+                <span class="logo-text">DevBySartaj &lt;/&gt;</span>
             </a>
 
             <ul class="nav-links">
@@ -199,16 +204,26 @@
                     </ul>
                 </li>
 
-                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li class="nav-theme-item">
+                    <button id="themeToggleDesktop" class="theme-toggle-btn desktop-theme-btn" aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-mobile-actions">
+                <button id="themeToggleMobile" class="theme-toggle-btn mobile-theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -216,12 +231,12 @@
     <div class="mobile-nav" id="mobileNav">
         <ul class="mobile-nav-links-list">
             <li><a href="index.html">Home</a></li>
-            <li><a href="education.html" >Qualification</a></li>
+            <li><a href="education.html">Qualification</a></li>
             <li><a href="skill.html">Expertise</a></li>
             <li><a href="jorney.html" class="active">Experience</a></li>
             <li><a href="portfolio.html">Some Projects</a></li>
             <li><a href="opensource.html">Open Source Core</a></li>
-            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -229,10 +244,11 @@
 
 <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 
-    
-
     <!-- Background Animation -->
-    <div class="hero-bg-animation">
+    <div class="bg-particle-and-shape" aria-hidden="true">
+        <div class="geo-shape geo-1"></div>
+        <div class="geo-shape geo-2"></div>
+        <div class="geo-shape geo-3"></div>
 
         <div class="particles">
             <span class="particle"></span>
@@ -249,18 +265,17 @@
             <span class="particle"></span>
             <span class="particle"></span>
         </div>
-
     </div>
 
     <!-- journey Section -->
 
    <!-- EXPERIENCE TIMELINE TRACK SECTION -->
-<section id="timeline" class="fade-in">
+<section id="timeline">
     <div class="container">
         
         <!-- Section Header Fixed -->
         <div class="section-header">
-            <h2 class="section-title">Professional Journey ⭐⭐</h2>
+            <h1 class="section-title">Professional Journey ⭐⭐</h1>
             <p class="section-subtitle">A chronological view of my academic engineering and technical milestones.</p>
         </div>
 
@@ -449,8 +464,8 @@
             
             <!-- Accordion Item 1: Work / Projects (TIMELINE MODE) -->
             <!-- 🛠️ FIXED: onclick function lagaya jo click karte hi class ko 'active' kar dega aur smoothly kholega -->
-            <div class="accordion-item" onclick="toggleAccordion(this)">
-                <div class="accordion-header">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
                     <div class="accordion-header-left">
                         <i class="fa-solid fa-briefcase accordion-icon"></i>
                         <span>Work Experience</span>
@@ -560,13 +575,9 @@
                 </div> <!-- End of accordion-content -->
             </div> <!-- End of accordion-item -->
 
-        </div> <!-- End of accordion-container -->
-
-
-
         <!-- 2. INTERNSHIPS ACCORDION ITEM -->
-            <div class="accordion-item" onclick="toggleAccordion(this)">
-                <div class="accordion-header">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
                     <div class="accordion-header-left">
                         <i class="fa-solid fa-graduation-cap accordion-icon"></i>
                         <span>Internships</span> <!-- Exact Image Name -->
@@ -580,7 +591,7 @@
 
                         <div class="timeline-card-row">
                             <div class="timeline-logo-badge">
-                                <img width="50px" src="images/skill-india-logo-png_seeklogo-408074.png" alt="Web Dev Logo" class="timeline-brand-img2">
+                                <img src="images/skill-india-logo-png_seeklogo-408074.png" alt="Skill India Logo" class="timeline-brand-img2">
                             </div>
                             <div class="timeline-details-card">
                                 <div class="timeline-card-header">
@@ -602,8 +613,8 @@
 
 
             <!-- 3. VOLUNTEERSHIPS ACCORDION ITEM -->
-            <div class="accordion-item" onclick="toggleAccordion(this)">
-                <div class="accordion-header">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this.parentElement)">
                     <div class="accordion-header-left">
                         <i class="fa-solid fa-handshake accordion-icon"></i>
                         <span>Volunteerships</span> <!-- Exact Image Name -->
@@ -617,7 +628,7 @@
 
                         <div class="timeline-card-row">
                             <div class="timeline-logo-badge">
-                                <img width="50px" src="images/coreldraw-seeklogo.png" alt="Graphics Logo" class="timeline-brand-img2">
+                                <img src="images/coreldraw-seeklogo.png" alt="CorelDRAW Logo" class="timeline-brand-img2">
                             </div>
                             <div class="timeline-details-card">
                                 <div class="timeline-card-header">
@@ -630,12 +641,14 @@
                                         <span class="timeline-location">Patna, Bihar</span>
                                     </div>
                                 </div>
-                                <p class="imeline-text-bodyt">Designed precision geometric layout shapes for plotter cutting machines.</p>
+                                <p class="timeline-text-body">Designed precision geometric layout shapes for plotter cutting machines.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+        </div> <!-- End of accordion-container -->
 
     </div>
 </section>
@@ -652,8 +665,8 @@
 
             <div class="social-links">
                 <a href="https://github.com/DevBySartaj" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" aria-label="https://www.instagram.com/devbysartaj/?__pwa=1"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/devbysartaj/?__pwa=1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
         </div>
 
@@ -662,10 +675,10 @@
             <h4>Quick Links</h4>
             <ul class="footer-links">
                 <li><a href="https://blogdevbysartaj.web.app/about" target="_blank" rel="noopener noreferrer">About Me</a></li>
-                <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="portfolio.html">Projects</a></li>
+                <li><a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="https://blogdevbysartaj.web.app/html/blogpage01" target="_blank" rel="noopener noreferrer">Blogs-page</a></li>
-                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank">My Gear</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank" rel="noopener noreferrer">My Gear</a></li>
             </ul>
         </div>
 
@@ -674,7 +687,7 @@
             <h4>Services</h4>
             <ul class="footer-links">
                 <li><a href="index.html">Full-Stack Development</a></li>
-                <li><a href="index.html">UI/UX & Graphic Design</a></li>
+                <li><a href="index.html">UI/UX &amp; Graphic Design</a></li>
                 <li><a href="index.html">Software Development</a></li>
             </ul>
 
@@ -684,9 +697,9 @@
         <div class="footer-column contact-info">
             <h4>Get In Touch</h4>
             <p class="getintouchp">Have a project in mind? Let's collaborate.</p>
-            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank">Work With Us</a>
+            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank" rel="noopener noreferrer">Work With Us</a>
             <br>
-            <a href="mailto:sartjpu54@gmail.com" target="_blank" class="footer-cta-btn">
+            <a href="mailto:sartajpu54@gmail.com" class="footer-cta-btn">
                 <i class="fa-solid fa-envelope"></i> Hire Me
             </a>
         </div>
@@ -695,7 +708,7 @@
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
         <div class="footer-bottom-container">
-            <p class="footer-copyright">© 2026 Sartaz Page. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 Sartaj Page. All rights reserved.</p>
             <div class="footer-legal">
                 <a href="#privacy">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -705,31 +718,7 @@
     </div>
 </footer>
 
-
-
-   
-                    
-
-    <script src="tooplate-titan-script.js"></script>
-    <script>
-        function toggleAccordion(element) {
-            const content = element.querySelector('.accordion-content');
-            
-            if (element.classList.contains('active')) {
-                element.classList.remove('active');
-                content.style.maxHeight = "0px";
-            } else {
-                document.querySelectorAll('.accordion-item').forEach(item => {
-                    item.classList.remove('active');
-                    const innerContent = item.querySelector('.accordion-content');
-                    if(innerContent) innerContent.style.maxHeight = "0px";
-                });
-                
-                element.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + "px";
-            }
-        }
-    </script>
+    <script src="main.js"></script>
 
 </body>
 </html>

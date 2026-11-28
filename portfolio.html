@@ -21,7 +21,7 @@
 
     <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link rel="canonical" href="https://www.sartajpage.site/projects.html">
+    <link rel="canonical" href="https://www.sartajpage.site/portfolio.html">
 
     <!-- =========================
          Theme
@@ -39,10 +39,10 @@
 
     <meta property="og:description" content="Explore the web development, UI/UX design, frontend applications, Firebase projects, and creative portfolio of Sartaj Ali.">
 
-    <meta property="og:url" content="https://www.sartajpage.site/projects.html">
+    <meta property="og:url" content="https://www.sartajpage.site/portfolio.html">
 
-    <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
-    <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image" content="https://www.sartajpage.site/images/webdp.png">
+    <meta property="og:image:secure_url" content="https://www.sartajpage.site/images/webdp.png">
     <meta property="og:image:alt" content="Projects | Sartaj Page">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -57,9 +57,9 @@
 
     <meta name="twitter:description" content="Explore the portfolio projects, web development work, UI/UX designs, and creative applications by Sartaj Ali.">
 
-    <meta name="twitter:url" content="https://www.sartajpage.site/projects.html">
+    <meta name="twitter:url" content="https://www.sartajpage.site/portfolio.html">
 
-    <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
+    <meta name="twitter:image" content="https://www.sartajpage.site/images/webdp.png">
 
     <meta name="twitter:image:alt" content="Projects | Sartaj Page">
 
@@ -87,6 +87,11 @@
     <link rel="stylesheet" href="portfolio.css">
 
     <!-- =========================
+         Theme Controller
+    ========================== -->
+    <script src="theme.js"></script>
+
+    <!-- =========================
          Font Awesome
     ========================== -->
     <link rel="stylesheet"
@@ -102,7 +107,7 @@
       "@context":"https://schema.org",
       "@type":"CollectionPage",
       "name":"Projects | Sartaj Page",
-      "url":"https://www.sartajpage.site/projects.html",
+      "url":"https://www.sartajpage.site/portfolio.html",
       "description":"Explore the web development, frontend, Firebase, UI/UX, and creative projects of Sartaj Ali.",
       "isPartOf":{
         "@type":"WebSite",
@@ -114,9 +119,9 @@
         "name":"Sartaj Ali",
         "alternateName":"Sartaj Page",
         "url":"https://www.sartajpage.site/",
-        "image":"https://www.sartajpage.site/webdp.png",
+        "image":"https://www.sartajpage.site/images/webdp.png",
         "sameAs":[
-          "https://www.sartazpage.web.app/"
+          "https://sartajpage.web.app/"
         ]
       }
     }
@@ -151,22 +156,22 @@
     <!-- Top Animated Banner -->
 <div id="topBanner" class="top-banner">
   <div class="banner-content">
-    <!-- LEFT SIDE: DP / Photo -->
-    <div class="dp-wrapper">
-      <img src="/images/webdp.png" alt="DP" class="banner-dp">
-    </div>
-    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <!-- LEFT SIDE: Text + Buttons (Stacked) -->
     <div class="right-content">
       <div class="banner-text">
         <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
        <p>Join the community for cool tech & dev content! 🚀</p>
       </div>
       <div class="banner-buttons">
-        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" onclick="hideBanner()" class="btn-sub">
+        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" rel="noopener noreferrer" onclick="hideBanner()" class="btn-sub">
           Subscribe
         </a>
         <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
       </div>
+    </div>
+    <!-- RIGHT SIDE: User's DP image -->
+    <div class="dp-wrapper">
+      <img src="images/main.png" alt="DevBySartaj" class="banner-dp">
     </div>
   </div>
 </div>
@@ -177,7 +182,7 @@
 
             <a href="index.html" class="logo">
                 <img class="hi-logo" src="images/1f44b.gif" alt="Waving hand">
-                <span class="logo-text">DevBySartaj /></span>
+                <span class="logo-text">DevBySartaj &lt;/&gt;</span>
             </a>
 
             <ul class="nav-links">
@@ -198,16 +203,26 @@
                     </ul>
                 </li>
 
-                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li class="nav-theme-item">
+                    <button id="themeToggleDesktop" class="theme-toggle-btn desktop-theme-btn" aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-mobile-actions">
+                <button id="themeToggleMobile" class="theme-toggle-btn mobile-theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -220,7 +235,7 @@
             <li><a href="jorney.html">Experience</a></li>
             <li><a href="portfolio.html" class="active">Some Projects</a></li>
             <li><a href="opensource.html">Open Source Core</a></li>
-            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -230,7 +245,10 @@
 
 
     <!-- Background Animation -->
-    <div class="hero-bg-animation">
+    <div class="bg-particle-and-shape" aria-hidden="true">
+        <div class="geo-shape geo-1"></div>
+        <div class="geo-shape geo-2"></div>
+        <div class="geo-shape geo-3"></div>
 
         <div class="particles">
             <span class="particle"></span>
@@ -247,7 +265,6 @@
             <span class="particle"></span>
             <span class="particle"></span>
         </div>
-
     </div>
 
     <!-- Portfolio Section -->
@@ -260,11 +277,11 @@
                 <div class="edu-text-content-panel">
                     <h1>Projects</h1>
                     <!-- Asli technical background ke mutabik real paragraph inject kiya hai -->
-                    <P>
+                    <p>
                         My computing workspace represents a practical bridge between logical problem-solving and digital execution. 
                         Backed by an academic scientific background, I focus on building responsive web systems, configuring clean data layouts, 
                         and successfully deploying fully functional web applications to production cloud networks for real clients.
-                    </P>
+                    </p>
                 </div>
 
                 <!-- LEFT SIDE IMAGE HOLDER -->
@@ -282,7 +299,7 @@
    <section id="portfolio" class="fade-in">
         <div class="container">
 
-            <div class="project-name">Repository..</div>
+            <div class="project-name">Repository and Sites</div>
             
                     <!-- 🛠️ THREE-COLUMN FIXED GRID ROW WRAPPER (Exact 3 Cards Setup) -->
         <div class="portfolio-grid">
@@ -305,11 +322,10 @@
                     <div class="repo-card-footer">
                         <span class="repo-meta-date">Created on 2026-06-08</span>
                         <div class="repo-tech-logos-row">
-                            <!-- 🎯 FIXED: Isme sirf HTML, CSS, aur JS icons hi locked hain -->
-                            <img  src="images/html-5-96.png" title="HTML5">
-                            <img  src="images/python-96.png" title="CSS3">
-                            <img  src="images/postgresql-96.png" title="JavaScript">
-                            <img  src="uploads/flask.png" title="JavaScript">
+                            <img src="images/html-5-96.png" title="HTML5" alt="HTML5">
+                            <img src="images/python-96.png" title="Python" alt="Python">
+                            <img src="images/postgresql-96.png" title="PostgreSQL" alt="PostgreSQL">
+                            <img src="uploads/flask.png" title="Flask" alt="Flask">
                         </div>
                     </div>
                 </div>
@@ -334,10 +350,9 @@
                     <div class="repo-card-footer">
                         <span class="repo-meta-date">Created on 2025-05-12</span>
                         <div class="repo-tech-logos-row">
-                            <!-- 🎯 FIXED: Isme sirf HTML, CSS, aur JS icons hi locked hain -->
-                            <img  src="images/html-5-96.png" title="HTML5">
-                            <img  src="images/css3-96.png" title="CSS3">
-                            <img  src="images/javascript-96.png" title="JavaScript">
+                            <img src="images/html-5-96.png" title="HTML5" alt="HTML5">
+                            <img src="images/css3-96.png" title="CSS3" alt="CSS3">
+                            <img src="images/javascript-96.png" title="JavaScript" alt="JavaScript">
                         </div>
                     </div>
                 </div>
@@ -361,7 +376,6 @@
                     <div class="repo-card-footer">
                         <span class="repo-meta-date">Deployed on 2025-05-18</span>
                         <div class="repo-tech-logos-row">
-                            <!-- 🎯 FIXED: Isme sirf HTML, CSS, aur JS icons hi locked hain -->
                             <img src="images/firebase-console-96.png" title="Firebase Hosting" alt="Firebase">
                             <img src="images/supabase-logo-icon.png" title="Supabase Database" alt="Supabase">
                         </div>
@@ -385,8 +399,8 @@
                     <div class="repo-card-footer">
                         <span class="repo-meta-date">Created on 2025-09-25</span>
                         <div class="repo-tech-logos-row">
-                            <img  src="images/coreldraw-seeklogo.png" title="firebase">
-                            <img  src="images/photoshop-2026-seeklogo.png" alt="Supabase">
+                            <img src="images/coreldraw-seeklogo.png" title="CorelDRAW" alt="CorelDRAW">
+                            <img src="images/photoshop-2026-seeklogo.png" title="Adobe Photoshop" alt="Photoshop">
                         </div>
                     </div>
                 </div>
@@ -408,8 +422,8 @@
                     <div class="repo-card-footer">
                         <span class="repo-meta-date">Created on 2026-05-30</span>
                         <div class="repo-tech-logos-row">
-                            <img  src="images/coreldraw-seeklogo.png" title="firebase">
-                            <img  src="images/photoshop-2026-seeklogo.png" alt="Supabase">
+                            <img src="images/coreldraw-seeklogo.png" title="CorelDRAW" alt="CorelDRAW">
+                            <img src="images/photoshop-2026-seeklogo.png" title="Adobe Photoshop" alt="Photoshop">
                         </div>
                     </div>
                 </div>
@@ -492,8 +506,8 @@
 
             <div class="social-links">
                 <a href="https://github.com/DevBySartaj" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" aria-label="https://www.instagram.com/devbysartaj/?__pwa=1"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/devbysartaj/?__pwa=1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
         </div>
 
@@ -502,10 +516,10 @@
             <h4>Quick Links</h4>
             <ul class="footer-links">
                 <li><a href="https://blogdevbysartaj.web.app/about" target="_blank" rel="noopener noreferrer">About Me</a></li>
-                <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="portfolio.html">Projects</a></li>
+                <li><a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="https://blogdevbysartaj.web.app/html/blogpage01" target="_blank" rel="noopener noreferrer">Blogs-page</a></li>
-                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank">My Gear</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank" rel="noopener noreferrer">My Gear</a></li>
             </ul>
         </div>
 
@@ -514,7 +528,7 @@
             <h4>Services</h4>
             <ul class="footer-links">
                 <li><a href="index.html">Full-Stack Development</a></li>
-                <li><a href="index.html">UI/UX & Graphic Design</a></li>
+                <li><a href="index.html">UI/UX &amp; Graphic Design</a></li>
                 <li><a href="index.html">Software Development</a></li>
             </ul>
 
@@ -524,9 +538,9 @@
         <div class="footer-column contact-info">
             <h4>Get In Touch</h4>
             <p class="getintouchp">Have a project in mind? Let's collaborate.</p>
-            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank">Work With Us</a>
+            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank" rel="noopener noreferrer">Work With Us</a>
             <br>
-            <a href="mailto:sartjpu54@gmail.com" target="_blank" class="footer-cta-btn">
+            <a href="mailto:sartajpu54@gmail.com" class="footer-cta-btn">
                 <i class="fa-solid fa-envelope"></i> Hire Me
             </a>
         </div>
@@ -535,7 +549,7 @@
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
         <div class="footer-bottom-container">
-            <p class="footer-copyright">© 2026 Sartaz Page. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 Sartaj Page. All rights reserved.</p>
             <div class="footer-legal">
                 <a href="#privacy">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -546,26 +560,7 @@
 </footer>
 
 
-    <script src="tooplate-titan-script.js"></script>
-    <script>
-        function toggleAccordion(element) {
-            const content = element.querySelector('.accordion-content');
-            
-            if (element.classList.contains('active')) {
-                element.classList.remove('active');
-                content.style.maxHeight = "0px";
-            } else {
-                document.querySelectorAll('.accordion-item').forEach(item => {
-                    item.classList.remove('active');
-                    const innerContent = item.querySelector('.accordion-content');
-                    if(innerContent) innerContent.style.maxHeight = "0px";
-                });
-                
-                element.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + "px";
-            }
-        }
-    </script>
+    <script src="main.js"></script>
 
 </body>
 </html>

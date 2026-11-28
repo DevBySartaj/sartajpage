@@ -1,324 +1,344 @@
-html,
-body{
-    overflow-x:hidden;
-    max-width:100%;
+/* =================================================== */
+/* PROJECTS PORTFOLIO PAGE — Unified Glassmorphism     */
+/* =================================================== */
+
+#education-section {
+    padding: 120px 0 40px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    box-sizing: border-box;
 }
-#portfolio .container{
+
+.container-edu {
+    width: 95%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.edu-row-split {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.edu-text-content-panel {
+    max-width: 680px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.edu-text-content-panel h1 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--text-primary);
+    font-weight: 800;
+    margin: 0 0 18px 0;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.edu-text-content-panel h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 5px;
+    margin: 14px auto 0;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow));
+    box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.edu-text-content-panel p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 500;
+    margin: 0;
+    max-width: 660px;
+}
+
+.edu-right-img {
+    flex: 0 0 46%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.edu-image-container-box {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.edu-image-container-box img {
+    width: 100%;
+    max-width: 90%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.2));
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#portfolio {
+    position: relative;
+    z-index: 2;
+    padding: 20px 0 30px;
+}
+
+#portfolio .container {
     max-width: 1600px;
     width: 95%;
     margin: 0 auto;
     box-sizing: border-box;
 }
-#education-section {
-    /* 🌟 SPACE BLOCKS: Top fixed navigation bar se safe clearance rakhne ke liye 130px padding di */
-     padding: 110px 0 60px 0 !important;
-    width: 100%;
-    position: relative;
-    background: transparent;
-    box-sizing: border-box;
-}
-.container-edu {
-    width: 95%;
-    max-width: 1600px !important;
-    margin: 0 auto;
-    padding: 0 15px;
-    box-sizing: border-box;
-    
-}
-.edu-row-split {
-    display: flex !important;
-    flex-direction: row-reverse !important; 
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 4rem !important; /* Image vector grid aur text details box ke beech ka uniform premium distance gap */
-    width: 100%;
-    box-sizing: border-box;
-}
-.edu-text-content-panel {
-    max-width: 650px !important;
-    flex: 1 !important; /* Text description layout ko thoda broad wide area allot kiya */
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important; /* Heading aur description ko strict left start position par bitha diya */
-    text-align: center !important;
-    box-sizing: border-box;
-}
-.edu-text-content-panel h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem) !important; /* Widescreen displays par title poori shaan se bada chamkega */
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    margin: 0 0 18px 0 !important; /* Paragraph text se niche tight gap distance maintain kiya */
-    letter-spacing: -1px !important;
-    line-height: 1.1 !important;
-}
-.edu-text-content-panel p {
-    font-size: 20px !important;
-    color: rgba(255, 255, 255, 0.87) !important; /* Clear visual contrast translucent gray font sync */
-    line-height: 1.6 !important;
-    font-weight: bold;
-    margin: 0 !important;
-    max-width: 700px !important; /* Reading visibility protection constraints width limits */
-}
-.edu-right-img {
-    flex: 0 0 46% !important; /* Vector image graphic module space ko absolute 38% par freeze kiya width limits */
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    box-sizing: border-box;
-}
-.edu-image-container-box {
-    width: 100%;
-    max-width: 640px !important; /* Visual footprint control box constraints sizes */
-    height: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.edu-image-container-box img {
-    width: 100% !important;
-    max-width: 90% !important;
-    height: auto;
-    display: block;
-    object-fit: contain;
-    
-    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease !important;
-}
 
-.project-name{
-    font-size: 50px;
-    font-weight: bold;
-    padding: 5px 20px;
+.project-name {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    padding: 10px 26px;
     text-align: center;
-
     width: fit-content;
-    background: #ffae00;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 14px;
     margin: 0 auto;
-
-    color: black;
-    border: black;
-    box-shadow: 4px 4px #ffffff;
-    border: 1px solid black;
-    
-
-    
+    color: var(--accent-orange);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--glass-card-shadow);
 }
-/* Main Container Grid Formulation */
+
+/* Main Container Grid */
 .portfolio-grid {
     display: grid;
-    /* 🌟 WIDESCREEN SYNC: Laptop aur 27-inch monitor par explicit 3 columns barabar layout me chalenge */
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px; /* Symmetrical separation padding gap between cards */
+    gap: 24px;
     width: 100%;
-    margin: 35px auto 0 !important;
+    margin: 35px auto 0;
     box-sizing: border-box;
-    
 }
-/* Redirection Wrapper Link Settings Reset */
+
 .portfolio-card-link-wrapper {
     text-decoration: none !important;
     color: inherit !important;
     display: block;
     width: 100%;
+    height: 100%;
     box-sizing: border-box;
 }
-/* 🌟 DYNAMIC TRANSLUCENT DARK MATRIX CARD TILES */
+
+/* Glassmorphism Repo Card */
 .portfolio-card-github-style {
-    background: rgba(0, 0, 0, 0.082) !important;
-    border: 1px solid rgba(255, 255, 255, 0.463) !important;
-    
-    padding: 16px;
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-card-border);
+    border-radius: 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     align-items: flex-start;
-    height: 100%; /* 🌟 AUTO-HEIGHT SYNC: Teeno cards ki unchai hamesha ek-dusre ke barabar rahegi */
+    height: 100%;
     box-sizing: border-box;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-
-    box-shadow: 4px 4px #ffffff;
+    box-shadow: var(--glass-card-shadow);
 }
+
 .portfolio-card-link-wrapper:hover .portfolio-card-github-style {
-    border-color: #ffae00 !important; 
-    background: rgba(255, 255, 255, 0.03) !important;
-    transform: translateY(-3px); /* Clean micro vertical floating lift elevation */
-
-    box-shadow: 4px 4px #ffae00;
-    
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
+    transform: translateY(-4px);
 }
+
 .repo-card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     width: 100%;
     margin-bottom: 14px;
 }
+
 .repo-title-block {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
 }
+
 .repo-blueprint-icon {
-    font-size: 16px;
-    color: #ffae00; /* Main Website Theme Amber Gold Orange */
+    font-size: 18px;
+    color: var(--accent-orange);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
+
 .repo-title-block h3 {
-    font-size: 19px;
-    color: #ffffff;
+    font-size: 18px;
+    color: var(--text-primary);
     font-weight: 700;
     margin: 0;
     letter-spacing: 0.2px;
+    word-break: break-word;
 }
+
 .repo-arrow-icon {
     font-size: 15px;
-    color: white;
+    color: var(--text-muted);
     transition: all 0.3s ease;
+    flex-shrink: 0;
 }
+
 .portfolio-card-link-wrapper:hover .repo-arrow-icon {
-    color: #ffae00 !important;
-    transform: translate(2px, -2px); /* Diagonal elastic popping motion response feedback */
+    color: var(--accent-orange);
+    transform: translate(2px, -2px);
 }
+
 .repo-card-description {
-    font-size: 16px !important;
-    color: rgba(255, 255, 255, 0.808) !important;
-    line-height: 1.5 !important;
-    text-align: left !important;
-    
-    /* 🌟 AIR-TIGHT BOX PROTECTION: Content lines ko exact 4 rows limits me tight lock rakha hai */
-    /* Isse cards ke text lengths mismatch hone par bhi layout bade screen par kabhi bikhrega nahi */
-    /*  */
-    overflow: hidden;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: left;
+    margin-bottom: 18px;
+    flex: 1;
 }
+
 .repo-card-footer {
     display: flex;
-    justify-content: space-between; /* Date content left line me aur icons line right edge me lock rahenge */
+    justify-content: space-between;
     align-items: center;
+    gap: 12px;
     width: 100%;
-    margin-top: 0px; /* Forces card bases to stick symmetrically uniform always */
-    padding-top: 0px;
-    border-top: 1px solid rgba(255, 255, 255, 0.03); /* Translucent partition boundary strip divider */
+    padding-top: 14px;
+    border-top: 1px solid var(--glass-card-border);
 }
+
 .repo-meta-date {
-    font-size: 14px;
-    color: #ffae00;
-    font-weight: 500;
+    font-size: 13px;
+    color: var(--accent-orange);
+    font-weight: 600;
 }
+
 .repo-tech-logos-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-}
-.repo-tech-logos-row img{
-    width: 40px;
-    height: auto;
+    gap: 10px;
 }
 
-/* MOre_project css*/
+.repo-tech-logos-row img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* More Projects Button */
 .more-projects-container {
+    position: relative;
+    z-index: 2;
     text-align: center;
-    margin-top: 40px;
-    margin-bottom: 25px;
+    margin: 35px 0 25px;
     width: 100%;
     display: flex;
     justify-content: center;
 }
+
 .more-projects-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 28px;
-    background: linear-gradient(
-        135deg,
-        #ffae00,
-        #f87000
-    );       
-    color: black !important;     
+    padding: 13px 28px;
+    border-radius: 12px;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text) !important;
     text-decoration: none;
-    
-    font-weight: 600;
+    font-weight: 700;
     font-size: 15px;
-    border: 1px solid black;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    border: 1px solid transparent;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-
-    box-shadow: 5px 5px #ffffff;
+    transition: all 0.3s ease;
+    box-shadow: var(--btn-primary-shadow);
 }
+
 .more-projects-btn i {
     margin-left: 10px;
-    font-size: 20px;
+    font-size: 18px;
 }
+
 .more-projects-btn:hover {
-
-    box-shadow: 3.5px 3.5px #ffffff;
-}
-.more-projects-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 6px rgba(46, 164, 79, 0.2);
+    box-shadow: var(--btn-primary-hover-shadow);
+    transform: translateY(-2px);
 }
 
-
-
 /* =================================================== */
-/* 📱 TABLETS & SMARTPHONES RESPONSIVE MEDIA BREAKPOINT */
+/* RESPONSIVE                                          */
 /* =================================================== */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     #education-section {
-        padding: 100px 0 30px 0 !important;
+        padding: 105px 0 30px;
     }
 
-    /* 🌟 THE REAL MOBILE FIX: column-reverse lagane se Mobile par IMAGE UPAR aur TEXT NEECHE locked ho gaya */
     .edu-row-split {
-        flex-direction: column-reverse !important; 
-        gap: 2.5rem !important; /* Spacing gap ko mobile ke hisab se compact clean kiya */
+        flex-direction: column-reverse;
+        gap: 2rem;
     }
-    
-    /* 🛠️ TEXT LAYOUT ADJUSTMENTS FOR SMALL SCREENS */
+
     .edu-text-content-panel {
-        width: 100% !important;
-        max-width: 100% !important;
-        align-items: center !important; /* Text lines content mobile par horizontally center rahengi */
-        text-align: center !important;
-        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
     }
-    
+
     .edu-text-content-panel h1 {
-        font-size: 60px !important; /* Mobile adaptive typography sizing scaling */
-        text-align: center !important;
-        margin-bottom: 12px !important;
+        font-size: 2.5rem;
     }
-    
+
     .edu-text-content-panel p {
-        font-size: 18px !important; /* Mobile optimized comfortable reading text scale */
-        text-align: center !important;
-        line-height: 1.6 !important;
-        font-weight: 600;
+        font-size: 16px;
     }
-    
-    /* 🛠️ IMAGE FRAME ADJUSTMENTS FOR SMALL SCREENS */
+
     .edu-right-img {
-        width: 100% !important;
-        flex: none !important;
-        margin-bottom: 10px; /* Text se upar ka clearance gap bounds set kiya */
+        width: 100%;
+        flex: none;
     }
-    
-    .edu-image-container-box {
-        max-width: 100% !important;
-        margin-bottom: 20px; /* Mobile responsive view viewport width safety dimensions */
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
-     .portfolio-grid {
-        grid-template-columns: 1fr; /* Mobile interface screen automatic single vertical card stack lines swap */
-        gap: 25px;
-        
-        /* 🌟 THE REAL FIX FOR NO-SPACE ERROR: Left aur right side me strict 16px ka uniform breathing space gap joda h */
-        padding: 0 10px !important; 
-        width: 100% !important;
-        box-sizing: border-box !important;
+
+    .project-name {
+        font-size: 1.5rem;
     }
-    .repo-card-footer {
-        padding-top: 10px;
-        
-    }
-    .project-name{
-    font-size: 35px;
-    }
-    
 }

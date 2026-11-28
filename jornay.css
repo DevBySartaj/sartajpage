@@ -1,25 +1,24 @@
+/* =================================================== */
+/* EXPERIENCE TIMELINE & ACCORDION — Unified Theme     */
+/* =================================================== */
 
-html,
-body{
-    overflow-x:hidden;
-    max-width:100%;
+#timeline {
+    padding: 120px 0 40px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
 }
-.section-header{
-    margin-top: 100px;
+
+#timeline .container {
+    width: 95%;
+    max-width: 1600px;
+    margin: 0 auto;
 }
-.section-title{
-    font-size: 50px;
-    color: white;
-}
-.section-subtitle{
-    font-size: 20px;
-    letter-spacing: 1px;
-    color: #ffae00;
-}
+
 .timeline-container {
     position: relative;
-    width: 90%;
-    max-width: 1600px !important;
+    width: 94%;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 3rem 0;
 }
@@ -33,8 +32,8 @@ body{
     background: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(255, 174, 0, 0.4) 10%,
-        rgba(255, 174, 0, 0.4) 90%,
+        var(--tag-border) 10%,
+        var(--tag-border) 90%,
         transparent 100%
     );
     transform: translateX(-50%);
@@ -46,19 +45,19 @@ body{
     left: 50%;
     top: 0;
     width: 4px;
-    background: linear-gradient(to bottom, #ff7b00, #ffae00);
+    background: linear-gradient(to bottom, var(--accent-orange), var(--accent-yellow));
     transform: translateX(-50%);
     transition: height 0.3s ease;
     z-index: 1;
-    box-shadow: 0 0 20px rgba(255, 123, 0, 0.4);
+    box-shadow: 0 0 18px var(--accent-glow);
 }
 
 .timeline-item {
     position: relative;
-    margin: 4rem 0;
+    margin: 3.5rem 0;
     opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); 
+    transform: translateY(35px);
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .timeline-item.visible {
@@ -76,16 +75,17 @@ body{
     padding-left: calc(50% + 3.5rem);
 }
 
-/* 3. CENTRAL SHIELD NODE BADGES STYLING                */
-/* =================================================== */
+/* CENTRAL NODE BADGES */
 .timeline-node {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 55px;
-    height: 55px;
-    background: #0a0a0a !important; /* Pure black to sync website background canvas */
-    border: 3px solid rgba(255, 174, 0, 0.3) !important;
+    width: 54px;
+    height: 54px;
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--tag-border);
     border-radius: 50%;
     transform: translate(-50%, -50%);
     display: flex;
@@ -93,72 +93,67 @@ body{
     align-items: center;
     z-index: 5;
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 4px 15px rgba(255, 174, 0, 0.15);
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--glass-card-shadow);
 }
+
 .timeline-node i {
-    font-size: 18px !important;
-    color: #ffae00 !important;
+    font-size: 18px;
+    color: var(--accent-orange);
     transition: color 0.3s ease;
 }
 
 .timeline-node:hover {
-    transform: translate(-50%, -50%) scale(1.15);
-    border-color: #ffae00 !important;
-    box-shadow: 0 0 30px rgba(255, 174, 0, 0.45);
+    transform: translate(-50%, -50%) scale(1.12);
+    border-color: var(--accent-orange);
+    box-shadow: var(--glass-card-hover-shadow);
 }
 
 .timeline-node.active {
-    transform: translate(-50%, -50%) scale(1.2);
-    border-color: #ffae00 !important;
+    transform: translate(-50%, -50%) scale(1.15);
+    border-color: var(--accent-orange);
     animation: pulse-node 2s infinite;
 }
 
 @keyframes pulse-node {
-    0%, 100% { box-shadow: 0 0 20px rgba(255, 174, 0, 0.3); }
-    50% { box-shadow: 0 0 40px rgba(255, 174, 0, 0.6); }
+    0%, 100% { box-shadow: 0 0 18px var(--accent-glow); }
+    50% { box-shadow: 0 0 32px var(--accent-glow); }
 }
 
 .timeline-content {
-    background: rgba(255, 255, 255, 0.03) !important;
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid #b6b5b56c !important;
-    padding: 2rem !important;
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-card-border);
+    border-radius: 20px;
+    padding: 1.85rem 2rem;
     position: relative;
-    overflow: hidden;
     transition: all 0.3s ease;
-    cursor: pointer;
-
-    box-shadow: 5px 5px #ffffff;
+    box-shadow: var(--glass-card-shadow);
 }
 
 .timeline-content:hover {
     transform: translateY(-4px);
-    border-color: rgba(255, 174, 0, 0.25) !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-
-    box-shadow: 5px 5px #ffae00;
-    
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
 }
 
 .timeline-content::before {
-    content: '' !important;
-    position: absolute !important;
-    top: 50% !important; /* Card ke vertical center axis par lock kiya */
-    width: 14px !important;
-    height: 14px !important;
-    background: rgba(255, 255, 255, 0.03) !important;
-    backdrop-filter: blur(25px) !important;
-    -webkit-backdrop-filter: blur(25px) !important;
-    z-index: 5 !important; /* Card body ke upar aur visible stack layer */
-    transform: translateY(-50%) rotate(45deg) !important;
-    transition: border-color 0.3s ease, background 0.3s ease !important;
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    z-index: 5;
+    transform: translateY(-50%) rotate(45deg);
+    transition: border-color 0.3s ease, background 0.3s ease;
 }
+
 .timeline-item:hover .timeline-content::before {
-    border-left-color: rgba(255, 174, 0, 0.35) !important;
-    border-bottom-color: rgba(255, 174, 0, 0.35) !important;
-    background: #ffae00 !important;
+    border-color: var(--accent-orange);
+    background: var(--accent-orange);
 }
 
 .timeline-item:nth-child(odd) .timeline-content::before {
@@ -175,89 +170,94 @@ body{
 
 .timeline-year {
     display: inline-block;
-    padding: 5px 16px;
-    background: linear-gradient(135deg, #ffae00, #ff7b00) !important;
-    color: #000000 !important; /* Bold sharp black fonts on orange capsule */
-   
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
     font-size: 12px;
     font-weight: 700;
     margin-bottom: 12px;
-    letter-spacing: 0.5px;
-    box-shadow:3px 3px #ffffff;
-    border: 1px solid  black;
+    letter-spacing: 0.4px;
+    box-shadow: var(--btn-primary-shadow);
 }
 
 .timeline-title {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 800;
-    color: white !important;
-    margin-bottom: 8px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
 }
 
 .timeline-company {
     font-size: 15px;
-    color: #ffae00 !important; /* Institute title subtitle accent color override */
+    color: var(--accent-orange);
     font-weight: 600;
-    margin-bottom: 10px !important;
+    margin-bottom: 10px;
 }
 
 .timeline-description {
-    color: rgba(255, 255, 255, 0.7) !important;
+    color: var(--text-secondary);
     font-size: 14.5px;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.5px;
+    line-height: 1.65;
+    margin-bottom: 1.3rem;
+}
+
+.timeline-description strong {
+    color: var(--text-primary);
 }
 
 .timeline-skills {
     display: flex;
     flex-wrap: wrap;
-    letter-spacing: 0.5px;
     gap: 0.5rem;
 }
 
+.timeline-item:nth-child(odd) .timeline-skills {
+    justify-content: flex-end;
+}
 
 .timeline-skill {
     padding: 4px 12px;
-    background: transparent !important;
-    border: 1px solid rgba(255, 255, 255, 0.65) !important;
-    
+    border-radius: 8px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
     font-size: 12px;
     font-weight: 600;
-    color: #ffae00 !important; /* Synced labels */
-    transition: all 0.3s ease;
-box-shadow: 2px 2px #ffffff;
+    color: var(--tag-text);
+    transition: all 0.25s ease;
 }
 
 .timeline-skill:hover {
-    background: #ffae00 !important;
-    color: black !important;
-    border-color: #ffae00 !important;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: transparent;
 }
 
 .timeline-achievements {
-    margin-top: 1.2rem;
+    margin-top: 1.15rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-top: 1px solid var(--glass-card-border);
 }
-
 
 .timeline-achievement {
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    margin-bottom: 0.6rem;
-    color: rgba(255, 255, 255, 0.65) !important;
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 13.5px;
     line-height: 1.5;
 }
 
+.timeline-item:nth-child(odd) .timeline-achievement {
+    justify-content: flex-end;
+}
+
 .timeline-achievement::before {
-    content: '•' !important;
-    color: #ffae00 !important; 
+    content: '•';
+    color: var(--accent-orange);
     font-size: 16px;
-    line-height: 1;
+    line-height: 1.2;
 }
 
 /* Timeline controls */
@@ -271,360 +271,340 @@ box-shadow: 2px 2px #ffffff;
 
 .timeline-filter {
     padding: 10px 22px;
-    background: rgba(255, 255, 255, 0.03) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    
-    color: rgba(255, 255, 255, 0.865) !important;
-    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    border-radius: 12px;
+    background: var(--btn-glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--btn-glass-border);
+    color: var(--btn-glass-text);
+    transition: all 0.25s ease;
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
-
-    
+    box-shadow: var(--glass-card-shadow);
 }
 
 .timeline-filter:hover,
 .timeline-filter.active {
-    background: #ffae00 !important;
-    border-color: black !important;
-    color: #000000 !important; /* Fonts switch to solid dark black on selection focus */
+    background: var(--btn-primary-bg);
+    border-color: transparent;
+    color: var(--btn-primary-text);
     transform: translateY(-2px);
-    box-shadow: 3px 3px #ffffff;
+    box-shadow: var(--btn-primary-shadow);
 }
 
-
-
-
-/* SCREENSHOT ACCORDION WORK SPECIFIC LAYOUT */
+/* =================================================== */
+/* ACCORDION WORK EXPERIENCE SECTION                   */
 /* =================================================== */
 #portfolio-accordion-section {
-    padding: 80px 0 60px;
+    padding: 50px 0 60px;
     width: 100%;
     position: relative;
+    z-index: 2;
     background: transparent;
 }
+
 .container-accordion {
-    width: 90%;
-    max-width: 1600px !important;
+    width: 94%;
+    max-width: 1600px;
     margin: 0 auto;
 }
+
+.section-divider-title {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+    color: var(--text-primary);
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.section-divider-title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow));
+    box-shadow: 0 2px 10px var(--accent-glow);
+}
+
 .accordion-container {
     display: flex;
     flex-direction: column;
-    gap: 20px; /* Screenshot bars ke beech ka balanced gap */
+    gap: 20px;
     width: 100%;
-    margin-top: 35px;
-
+    margin-top: 32px;
 }
+
 .accordion-item {
-    background: rgba(255, 255, 255, 0.03); /* Modern Translucent Interface */
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-card-border);
+    border-radius: 18px;
     overflow: hidden;
     width: 100%;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-
-    margin-bottom: 20px;
-    box-shadow: 4px 4px #fff;
+    box-shadow: var(--glass-card-shadow);
 }
+
 .accordion-item:hover {
-    border-color:#ffae00; /* Theme orange slow border hover glow */
-    background: rgba(255, 255, 255, 0.05);
-    box-shadow: 4px 4px #ffae00
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
+}
 
-}
 .accordion-item.active {
-    border-color: #ffae00; /* Main Theme Orange Glow */
-    background: rgba(255, 174, 0, 0.01);
+    border-color: var(--accent-orange);
 }
+
 .accordion-header {
-    padding: 18px 25px; /* Sleek patli width bar as per image */
+    padding: 20px 26px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
     user-select: none;
 }
+
 .accordion-header-left {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
 }
+
 .accordion-icon {
-    font-size: 16px;
-    color: #ffae00;
+    font-size: 18px;
+    color: var(--accent-orange);
 }
 
 .accordion-header-left span {
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 600;
-    letter-spacing: 0.3px;
+    font-size: 17px;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
+
 .arrow-icon {
-    font-size: 14px;
-    color: white;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 15px;
+    color: var(--text-primary);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
 }
 
 .accordion-content {
-    max-height: 0; /* Initially data framework hidden chupa rahega */
+    max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Makkhan drop transition velocity */
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
+
 .accordion-item.active .arrow-icon {
-    transform: rotate(45deg); /* Plus smoothly turns into an elegant Close sign */
-    color: #ffae00;
-}
-.accordion-item.active .accordion-content {
-    /* JavaScript is property ko dynamic scrollHeight px values dekar smoothly open karega */
-    max-height: max-content; 
+    transform: rotate(45deg);
+    color: var(--accent-orange);
 }
 
 .timeline-wrapper-box {
     position: relative;
-    padding: 30px 30px 30px 45px; /* Axis stem margin alignment tracking space */
+    padding: 26px 30px 30px 45px;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 35px; /* Dual cards stacks vertical inner spacing gap */
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    gap: 28px;
+    border-top: 1px solid var(--glass-card-border);
 }
+
 .timeline-vertical-line {
     position: absolute;
-    top: 40px;
-    left: 72.5px; /* Circle shape elements coordinate alignment standard lock */
+    top: 36px;
+    left: 72px;
     width: 2px;
-    height: calc(100% - 80px);
-    background: linear-gradient(180deg, #ffae00 0%, rgba(255, 174, 0, 0.4) 70%, rgba(255, 174, 0, 0.05) 100%);
+    height: calc(100% - 72px);
+    background: linear-gradient(180deg, var(--accent-orange) 0%, var(--tag-border) 75%, transparent 100%);
     z-index: 1;
 }
+
 .timeline-card-row {
     display: flex;
     align-items: flex-start;
-    gap: 35px; /* Logo aur right display card horizontal space split distance */
+    gap: 28px;
     width: 100%;
     position: relative;
     z-index: 2;
 }
+
 .timeline-logo-badge {
     width: 55px;
     height: 55px;
-    background: #ffffff; /* Local images brand PNG sharp display canvas backdrop */
-    border: 2px solid rgba(255, 174, 0, 0.3);
+    background: #ffffff;
+    border: 2px solid var(--tag-border);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-shrink: 0; /* Scaling down hone se lock kiya monitor display par */
-    box-shadow: 0 4px 15px rgba(255, 174, 0, 0.15);
+    flex-shrink: 0;
+    box-shadow: var(--glass-card-shadow);
     transition: all 0.3s ease;
     overflow: hidden;
+    padding: 6px;
 }
-.timeline-brand-img {
-    width: 90px;
-    height: 90px;
+
+.timeline-brand-img,
+.timeline-brand-img2 {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
+
 .timeline-details-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.253);
-   
-    padding: 22px 25px;
-    flex: 1; /* Horizontal horizontal available frame width automatic full auto coverage */
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    flex: 1;
     text-align: left;
     transition: all 0.3s ease;
-    box-shadow: 3px 3px #ffffff;
+    box-shadow: var(--glass-card-shadow);
 }
+
 .timeline-card-header {
     display: flex;
-    justify-content: space-between; /* Title elements left side, dates meta array right side */
+    justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 12px;
 }
+
 .timeline-details-card h3 {
-    font-size: 20px;
-    color: white;
+    font-size: 19px;
+    color: var(--text-primary);
     font-weight: 700;
     margin: 0;
-    letter-spacing: 0.3px;
 }
-.timeline-company {
-    font-size: 16px;
-    color: #ffae00; /* Website Theme Orange color title accent */
+
+.timeline-details-card .timeline-company {
+    font-size: 14.5px;
+    color: var(--accent-orange);
     font-weight: 600;
     margin: 4px 0 0 0;
 }
+
 .timeline-meta-right {
     display: flex;
     flex-direction: column;
     text-align: right;
     align-items: flex-end;
 }
+
 .timeline-date {
-    font-size: 18px;
-    color: rgba(255, 255, 255, 0.979);
-    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 700;
 }
+
 .timeline-location {
-    font-size: 15px;
-    color: rgba(255, 255, 255, 0.788);
+    font-size: 13px;
+    color: var(--text-muted);
     margin-top: 3px;
 }
-/* Core Content Paragraph Description Body */
+
 .timeline-text-body {
     font-size: 14.5px;
-    color: white;
-    line-height: 1.6;
-    letter-spacing: 1px;
+    color: var(--text-secondary);
+    line-height: 1.65;
     margin: 0;
 }
+
 .timeline-card-row:hover .timeline-logo-badge {
-    border-color: #ffae00;
-    box-shadow: 0 5px 22px rgba(255, 174, 0, 0.35);
-    transform: scale(1.04);
+    border-color: var(--accent-orange);
+    box-shadow: 0 4px 18px var(--accent-glow);
+    transform: scale(1.05);
 }
+
 .timeline-card-row:hover .timeline-details-card {
-    border-color: rgba(255, 174, 0, 0.596);
-    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
 }
-
-
-
-
-
-
-
-
-
-
-
 
 /* =================================================== */
-/* 5. MOBILE & TABLET DEVICE BREAKPOINT CONFIGURATION  */
+/* MOBILE & TABLET RESPONSIVE                          */
 /* =================================================== */
 @media (max-width: 768px) {
-    /* Mobile screen view sizes par gaps ko aur tight kiya taaki screen se bahar na jaye */
-
-    .section-title{
-        font-size: 35px;
-        color: white;
-    }
-    .section-subtitle{
-        font-size: 20px;
-    
+    #timeline {
+        padding: 105px 0 30px;
     }
 
-    .timeline-container { 
-        padding-left: 55px !important; 
-        width: 96% !important; 
-        padding-right: 0 !important; 
+    .timeline-container {
+        padding-left: 44px;
+        width: 96%;
+        padding-right: 0;
     }
-    
-    /* Mobile track lines placement coordinates track lock */
-    .timeline-line, 
-    .timeline-progress { 
-        left: 20px !important; 
+
+    .timeline-line,
+    .timeline-progress {
+        left: 22px;
     }
-    
-    .timeline-item { 
-        margin: 2.5rem 0; 
-        width: 100% !important;
-        height: auto !important;
-        display: flex;
+
+    .timeline-item {
+        margin: 2rem 0;
+        width: 100%;
+    }
+
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        padding-left: 20px;
+        padding-right: 0;
+        text-align: left;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-skills,
+    .timeline-item:nth-child(odd) .timeline-achievement {
         justify-content: flex-start;
     }
-    
-    /* 🛠️ RIGHT SHIFT OVERRIDE: Mobile par bhi saare cards strict right side me push rahenge */
-    .timeline-item:nth-child(odd), 
-    .timeline-item:nth-child(even) { 
-        padding-left: 20px !important; 
-        padding-right: 0 !important;
-        text-align: left !important;
-    }
-    
-    /* Mobile node circle icons sizes calculations reset */
-    .timeline-node { 
-        left: -30px !important; 
-        width: 50px !important; 
-        height: 50px !important; 
-        transform: translate(-50%, -50%) scale(1) !important;
-    }
-    
-    /* Specifc OS Brain/Microchip node mobile scale size override */
-    .timeline-item[data-category="project"] .timeline-node {
-        width: 55px !important;
-        height: 55px !important;
-    }
-    
-    /* Content text inner details space tweaks */
-    .timeline-content { 
-        right: 20px;
-        padding: 20px !important; 
-        text-align: left !important;
-    }
-    
-    /* Pointer Triangle Arrow aligned to face left side system axis line */
-    .timeline-content::before {
-        display: block !important;
-        left: -6px !important;
-        right: auto !important;
-        top: 50% !important;
-        transform: translateY(-50%) rotate(45deg) !important;
+
+    .timeline-node {
+        left: -22px;
+        width: 42px;
+        height: 42px;
     }
 
-    .timeline-year{
-        font-size: 10px;
-        padding: 5px 8px !important;
-    }
-    .timeline-title{
-        font-size: 20px;
-        margin-bottom: 5px !important;
-    }
-    .timeline-company{
+    .timeline-node i {
         font-size: 15px;
     }
-    .timeline-description{
-        line-height: 20px;
-        margin-top: -2px;
-    }
-    .timeline-skills {
-        justify-content: flex-start !important;
-        margin-top: -10px;
-    }
-    .timeline-skill{
-        font-size: 12px;
-        padding: 5px 7px;
-    }
-    .timeline-achievements{
-        margin-top: -5px;
-    }
-    .timeline-achievement {
-        justify-content: flex-start !important;
-        text-align: left !important;
-        font-size: 13px;
-        line-height: 17px;
-    }
-    .timeline-item:hover .timeline-content::before {
-        background: #ffae00 !important;
+
+    .timeline-content {
+        padding: 18px;
     }
 
-    .timeline-card-header h3{
-        font-size: 20px !important;
+    .timeline-content::before {
+        left: -7px !important;
+        right: auto !important;
+        border-right: none !important;
+        border-top: none !important;
+        border-left: 1px solid var(--glass-card-border) !important;
+        border-bottom: 1px solid var(--glass-card-border) !important;
+    }
 
+    .timeline-title {
+        font-size: 1.15rem;
     }
-    .timeline-meta-right{
-        margin-top: -15px;
+
+    .timeline-wrapper-box {
+        padding: 20px 16px;
+        gap: 20px;
     }
-    .timeline-date{
-        font-size: 16px;
+
+    .timeline-vertical-line {
+        display: none;
     }
-    .timeline-text-body{
-        margin-top: -5px;
-        font-size: 13px;
-        line-height: 18px;
+
+    .timeline-card-row {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .timeline-meta-right {
+        text-align: left;
+        align-items: flex-start;
     }
 }

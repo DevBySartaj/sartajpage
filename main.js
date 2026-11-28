@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
             mobileNavDrawer.classList.toggle("active");
             mobileOverlayMask.classList.toggle("active"); // Opens the direct matte dark overlay sheet
             
+            // Keep the button's accessible state in sync with the drawer
+            mobileMenuBtn.setAttribute("aria-expanded", mobileNavDrawer.classList.contains("active"));
+            
             // 🌟 SCREEN SCROLL FREEZE: Page background scrolling freezes completely
             document.body.classList.toggle("mobile-nav-lock");
         });
@@ -46,19 +49,72 @@ document.addEventListener("DOMContentLoaded", () => {
             mobileMenuBtn.classList.remove("active");
             mobileNavDrawer.classList.remove("active");
             mobileOverlayMask.classList.remove("active");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
             document.body.classList.remove("mobile-nav-lock"); // Re-enables full website page scrolling instantly
         }
+
+        // Escape key should always be able to dismiss the drawer
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeMobileMenuPanel();
+        });
     }
+
+    /* =================================================== */
+    /* 1B. DESKTOP DROPDOWN CLICK / TOUCH SUPPORT          */
+    /* =================================================== */
+    const dropdownItems = document.querySelectorAll(".nav-dropdown-item");
+    dropdownItems.forEach((item) => {
+        const trigger = item.querySelector(".dropdown-trigger-link");
+        if (!trigger) return;
+
+        trigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const willOpen = !item.classList.contains("open");
+            dropdownItems.forEach((other) => {
+                other.classList.remove("open");
+                const otherTrigger = other.querySelector(".dropdown-trigger-link");
+                if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+            });
+            item.classList.toggle("open", willOpen);
+            trigger.setAttribute("aria-expanded", String(willOpen));
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".nav-dropdown-item")) {
+            dropdownItems.forEach((item) => {
+                item.classList.remove("open");
+                const trigger = item.querySelector(".dropdown-trigger-link");
+                if (trigger) trigger.setAttribute("aria-expanded", "false");
+            });
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            dropdownItems.forEach((item) => {
+                item.classList.remove("open");
+                const trigger = item.querySelector(".dropdown-trigger-link");
+                if (trigger) trigger.setAttribute("aria-expanded", "false");
+            });
+        }
+    });
 
     /* =================================================== */
     /* 2. FIXED SMOOTH SCROLL ROUTER NAVIGATION            */
     /* =================================================== */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not([href="#"]):not([href^="#!"]):not(.dropdown-trigger-link)').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             const targetId = this.getAttribute("href");
             if (targetId === "#") return;
 
-            const target = document.querySelector(targetId);
+            let target = null;
+            try {
+                target = document.querySelector(targetId);
+            } catch (err) {
+                return; // Invalid selector (e.g. "#1" or "#") - let the browser handle it
+            }
             if (!target) return;
 
             e.preventDefault();
@@ -74,9 +130,11 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =================================================== */
     const navbar = document.getElementById("navbar");
     if (navbar) {
-        window.addEventListener("scroll", () => {
+        const syncNavbarScroll = () => {
             navbar.classList.toggle("scrolled", window.scrollY > 50);
-        });
+        };
+        syncNavbarScroll();
+        window.addEventListener("scroll", syncNavbarScroll, { passive: true });
     }
 
     /* =================================================== */
@@ -119,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         function animateItems() {
+            if (!timelineItems.length) return;
             timelineItems.forEach((item, index) => {
                 const rect = item.getBoundingClientRect();
                 if (rect.top < window.innerHeight * 0.8 && !item.classList.contains("visible")) {
@@ -142,10 +201,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (value === "all" || category === value) {
                         item.style.display = "block";
+                        item.classList.add("visible");
                         setTimeout(() => {
                             item.style.opacity = "1";
                             item.style.transform = "translateY(0)";
-                        }, 100);
+                        }, 50);
                     } else {
                         item.style.opacity = "0";
                         item.style.transform = "translateY(30px)";
@@ -154,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         }, 250);
                     }
                 });
+                setTimeout(updateProgress, 260);
             });
         });
 
@@ -164,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 this.classList.add("active");
 
                 const item = this.closest(".timeline-item");
-                item?.scrollIntoView({
+                item?.scrollIntoView?.({
                     behavior: "smooth",
                     block: "center"
                 });
@@ -174,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", () => {
             updateProgress();
             animateItems();
-        });
+        }, { passive: true });
 
         updateProgress();
         animateItems();
@@ -184,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initTimeline();
 
     /* =================================================== */
-    /* 6. DESKTOP STICKY LEFT PANEL FALLBACK                */
+    /* 6. DESKTOP STICKY LEFT PANEL FALLBACK (DISABLED)     */
     /* =================================================== */
     // const stickyLeftPanel = document.querySelector('.services-left-image');
     // if (stickyLeftPanel) {
@@ -308,6 +369,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
  document.addEventListener("DOMContentLoaded", function () {
         const preloader = document.getElementById("bh-preloader");
+        if (!preloader) return; // Page has no top progress bar - avoid crashing here
         let progress = 0;
 
         // 1. शुरुआत में तुरंत 35%-40% तक बार को पहुंचाएं
@@ -349,12 +411,16 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(!banner)return;
     const STORAGE_KEY="devbysartaj_top_banner_last_shown";
     const ONE_WEEK=7*24*60*60*1000;
-    const lastShown=localStorage.getItem(STORAGE_KEY);
     const now=Date.now();
+
+    // Private-mode / blocked-storage browsers throw on localStorage access
+    let lastShown=null;
+    try{ lastShown=localStorage.getItem(STORAGE_KEY); }catch(err){ lastShown=null; }
+
     if(!lastShown||now-Number(lastShown)>=ONE_WEEK){
         setTimeout(()=>{
             banner.classList.add("show");
-            localStorage.setItem(STORAGE_KEY,String(now));
+            try{ localStorage.setItem(STORAGE_KEY,String(now)); }catch(err){ /* storage unavailable */ }
         },500);
     }else{
         banner.classList.remove("show");
@@ -365,6 +431,40 @@ function hideBanner(){
     if(!banner)return;
     banner.classList.remove("show");
 }
+
+/* =================================================== */
+/* EXPERIENCE PAGE ACCORDION TOGGLE (jorney.html)      */
+/* =================================================== */
+// Inline onclick="toggleAccordion(this)" handlers in jorney.html need this
+// function on window scope. It was lost when tooplate-titan-script.js was removed.
+function toggleAccordion(element) {
+    if (!element) return;
+
+    const isOpen = element.classList.contains("active");
+    const content = element.querySelector(".accordion-content");
+
+    // Close every other panel so only one stays open at a time
+    Array.from(document.querySelectorAll(".accordion-item.active")).forEach((item) => {
+        if (!item || item === element) return;
+        item.classList.remove("active");
+        const otherContent = item.querySelector(".accordion-content");
+        if (otherContent) otherContent.style.maxHeight = null;
+    });
+
+    element.classList.toggle("active", !isOpen);
+
+    // Animate max-height so the panel opens/closes smoothly
+    if (content) {
+        content.style.maxHeight = !isOpen ? content.scrollHeight + "px" : null;
+    }
+}
+
+// Keep open accordion panels correctly sized after resize (images / wrapping)
+window.addEventListener("resize", () => {
+    document.querySelectorAll(".accordion-item.active .accordion-content").forEach((content) => {
+        content.style.maxHeight = content.scrollHeight + "px";
+    });
+});
 
 
 
@@ -449,4 +549,78 @@ document.addEventListener("DOMContentLoaded",()=>{
     layout();
     setInterval(addNext,delay);
     window.addEventListener("resize",layout);
+});
+
+/* =================================================== */
+/* FOOTER PRIVACY & TERMS MODAL HANDLER                */
+/* =================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    const legalLinks = document.querySelectorAll('.footer-legal a[href="#privacy"], .footer-legal a[href="#terms"]');
+    if (!legalLinks.length) return;
+
+    const LEGAL_CONTENT = {
+        privacy: {
+            title: "Privacy Policy",
+            paragraphs: [
+                "This personal portfolio website (DevBySartaj / Sartaj Page) respects your privacy. No personal data is collected automatically except basic anonymous analytics via Google Analytics and theme preference saved locally in your browser's localStorage.",
+                "If you reach out through the Contact form, your name, email address, and message are transmitted via EmailJS solely so I can reply to your inquiry. Your information is never sold or shared with third parties."
+            ]
+        },
+        terms: {
+            title: "Terms of Service",
+            paragraphs: [
+                "All original code samples, designs, project descriptions, and visual assets showcased on Sartaj Page are presented for informational and portfolio demonstration purposes.",
+                "External links (GitHub repositories, live demos, blog articles, and social profiles) are subject to their respective platform terms. Feel free to get in touch for collaborations, freelance work, or open-source inquiries."
+            ]
+        }
+    };
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "legal-modal-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.innerHTML = `
+        <div class="legal-modal-card">
+            <div class="legal-modal-header">
+                <h3 id="legalModalTitle"></h3>
+                <button type="button" class="legal-modal-close" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body" id="legalModalBody"></div>
+        </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const titleEl = backdrop.querySelector("#legalModalTitle");
+    const bodyEl = backdrop.querySelector("#legalModalBody");
+    const closeBtn = backdrop.querySelector(".legal-modal-close");
+
+    function closeModal() {
+        backdrop.classList.remove("open");
+    }
+
+    function openModal(type) {
+        const data = LEGAL_CONTENT[type];
+        if (!data) return;
+        titleEl.textContent = data.title;
+        bodyEl.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join("");
+        backdrop.classList.add("open");
+    }
+
+    legalLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const type = link.getAttribute("href") === "#privacy" ? "privacy" : "terms";
+            openModal(type);
+        });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+    });
 });

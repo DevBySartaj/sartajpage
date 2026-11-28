@@ -1,17 +1,19 @@
 /* =================================================== */
-/* 1. NEW EDUCATION SECTION BASE STYLING */
+/* EDUCATION SECTION — Unified Glassmorphism Theme     */
 /* =================================================== */
+
 #education-section {
-    padding: 80px 0;
+    padding: 120px 0 60px;
     width: 100%;
     position: relative;
+    z-index: 2;
     background: transparent;
 }
+
 .container-edu {
     width: 95%;
-    max-width: 1600px !important;
+    max-width: 1600px;
     margin: 0 auto;
-
 }
 
 /* 2. SPLIT LAYOUT (Image Left, Content Right) */
@@ -19,18 +21,19 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-direction: row-reverse; /* Image Left, Content Right */
-    flex-wrap: nowrap !important;
-    gap: 0; 
+    flex-direction: row-reverse;
+    flex-wrap: nowrap;
+    gap: 30px;
     width: 100%;
     margin-bottom: 60px;
-
 }
+
 .edu-left-logos {
     flex: 1;
     display: flex;
     justify-content: flex-start;
 }
+
 .edu-right-img {
     flex: 1;
     display: flex;
@@ -38,40 +41,40 @@
     align-items: center;
 }
 
-
 /* TYPOGRAPHY */
 .edu-heading-block {
     display: flex;
     flex-direction: column;
     width: 100%;
     text-align: center;
+}
 
-    
-}
 .edu-main-heading {
-    font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
-    color: white;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--text-primary);
     font-weight: 800;
-    margin-bottom: 5px;
-    letter-spacing: 1px;
+    margin-bottom: 6px;
+    letter-spacing: -1px;
 }
+
 .edu-sub-heading {
-    font-size: clamp(1.1rem, 2vw, 1.6rem) !important;
-    color: #ffae00; 
+    font-size: clamp(1.1rem, 2vw, 1.55rem);
+    color: var(--accent-orange);
     font-weight: 700;
     margin-bottom: 35px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
 
-/* 3. LOGOS GRID & PLATFORMS STYLING */
+/* 3. LOGOS GRID */
 .edu-logos-grid {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: 24px;
     flex-wrap: wrap;
     width: 100%;
-      
 }
+
 .edu-logo-box-item {
     display: flex;
     flex-direction: column;
@@ -80,20 +83,23 @@
     min-width: 90px;
     cursor: pointer;
 }
+
 .edu-logo-shape {
-    width: 80px;  
-    height: 80px; 
-    
+    width: 82px;
+    height: 82px;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    transition: all 0.3s ease;
-
-    
+    border-radius: 18px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--glass-card-shadow);
+    padding: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* Link box framework reset for coding profile wrappers */
+
 .edu-logo-link-wrapper {
     text-decoration: none !important;
     color: inherit;
@@ -101,35 +107,36 @@
 }
 
 .edu-img-logo {
-    width: 80px; 
-    height: 80px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    border-radius: 10px;
     background: #ffffff;
-    border: 1px solid black;
-
-    box-shadow: 4px 4px #ffae00;
+    padding: 4px;
+    transition: transform 0.3s ease;
 }
+
 .edu-logo-text {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--text-muted);
     font-weight: 600;
     text-align: center;
-    transition: color 0.4s ease;
+    transition: color 0.3s ease;
 }
 
-/* LOGO HOVER EFFECTS */
+/* LOGO HOVER */
 .edu-logo-box-item:hover .edu-logo-shape {
-    transform: translateY(-6px);
-    border-color: #ffae00;
-    /* background: rgba(255, 174, 0, 0.05);
-    box-shadow: 0 10px 25px rgba(255, 174, 0, 0.15); */
+    transform: translateY(-4px);
+    border-color: var(--accent-orange);
+    box-shadow: var(--glass-card-hover-shadow);
 }
+
 .edu-logo-box-item:hover .edu-img-logo {
-    transform: scale(1.15);
+    transform: scale(1.06);
 }
+
 .edu-logo-box-item:hover .edu-logo-text {
-    color: white;
+    color: var(--accent-orange);
 }
 
 /* MAIN IMAGE BOX */
@@ -139,257 +146,284 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
 }
+
 .edu-image-container-box img {
-    width: 115%;
-    max-width: 550px;
+    width: 100%;
+    max-width: 520px;
     height: auto;
     display: block;
     object-fit: contain;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.2));
 }
 
-/* 4. DEGREE FULL SCREEN CARD STYLING (Fixed & Stable) */
+/* 4. DEGREE CARD */
 .edu-full-screen-section {
     width: 100%;
     display: flex;
     flex-direction: column;
     margin-top: 20px;
 }
+
 .section-divider-title {
-    font-size: 35px;
-    color: white;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+    color: var(--text-primary);
     font-weight: 800;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
     text-align: center;
 }
 
-/* Main Outer Flex Container (Logo + Card Side by Side) */
-.edu-card-outer-wrapper {
-    display: flex;
-    align-items: center; 
-    gap: 30px; 
-    width: 100%;
-    margin-bottom: 40px;
+.section-divider-title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow));
+    box-shadow: 0 2px 10px var(--accent-glow);
 }
 
-/* OUTSIDE LOGO BOX STYLING */
+.edu-card-outer-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+/* OUTSIDE COLLEGE LOGO */
 .outside-college-logo-box {
-    width: 150px;
-    height: 150px;
-    background: white;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 140px;
+    height: 140px;
+    background: #ffffff;
+    border: 2px solid var(--glass-card-border);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
     flex-shrink: 0;
     transition: all 0.3s ease;
-
-     box-shadow: 5px 6px 20px rgba(255, 174, 0, 0.411);
+    box-shadow: var(--glass-card-shadow);
+    padding: 10px;
 }
+
 .outside-logo-img {
     width: 90%;
+    height: 90%;
     object-fit: contain;
 }
+
 .degree-heading-row {
     display: flex;
-    align-items: center; /* Icon aur text ko vertically ekdam barabar line me rakhega */
-    gap: 12px; /* Icon aur text ke beech ka horizontal gap */
-    margin: 4px 0 2px 0; /* Timeline aur college text ke beech ka gap maintain kiya */
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0 2px 0;
     width: 100%;
 }
+
 .degree-title-icon {
-    font-size: 24px; /* Heading text ke barabar balanced size */
-    color: #ffae00;  /* Website Theme Orange Color */
-    flex-shrink: 0;  /* Responsive scale par size chota nahi hoga */
-    padding: 10px;
-    border-radius: 15px;
-    border: 1px solid rgba(255, 174, 0, 0.4);
+    font-size: 20px;
+    color: var(--accent-orange);
+    background: var(--tag-bg);
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid var(--tag-border);
 }
+
 .degree-heading-row h3 {
-    margin: 0 !important; /* Default margins hataye taaki line up-down na ho */
-    font-size: 24px;
-    color: white;
+    margin: 0 !important;
+    font-size: 23px;
+    color: var(--text-primary);
     font-weight: 800;
 }
 
-/* STABLE CARD BODY (No translateY or Shadow Hover) */
 .degree-full-card-v2 {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    
-    padding: 18px 30px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 26px 30px;
     flex: 1;
     position: relative;
-    transition: all 0.3s ease; 
-
-    box-shadow: 4px 4px #ffffff;
-
+    transition: all 0.3s ease;
+    box-shadow: var(--glass-card-shadow);
 }
 
-/* 🛠️ HOVER FIX: Card hilna bilkul band, sirf halka border glow hoga */
 .edu-card-outer-wrapper:hover .outside-college-logo-box,
 .edu-card-outer-wrapper:hover .degree-full-card-v2 {
-    border-color: rgba(255, 174, 0, 0.4);
-    box-shadow: 4px 4px #ffae00;
-    transform: translateY(-2px);
-}
-.edu-card-outer-wrapper:hover .degree-body {
-    color: white; /* Hover par text body chamkegi */
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
 }
 
-/* CARD INTERNAL DETAILS */
+.edu-card-outer-wrapper:hover .degree-body {
+    color: var(--text-primary);
+}
+
+/* CARD INTERNALS */
 .degree-header {
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: center;
+    gap: 16px;
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
+
 .degree-title-block {
     display: flex;
     flex-direction: column;
 }
+
 .degree-timeline {
     font-size: 13px;
-    color: #ffae00;
+    color: var(--accent-orange);
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
 }
+
 .degree-title-block h3 {
-    font-size: 24px;
-    color: white;
+    font-size: 23px;
+    color: var(--text-primary);
     font-weight: 800;
     margin: 4px 0 0 0;
 }
+
 .degree-college {
     font-size: 15px;
-    color: rgba(255, 255, 255, 0.5);
-    margin: 3px 0 0 0;
+    color: var(--text-muted);
+    margin: 4px 0 0 0;
+    font-weight: 500;
 }
+
 .degree-body {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 25px;
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 22px;
     text-align: left;
     transition: color 0.3s ease;
 }
 
-/* VISIT SITE BUTTON STYLING */
+/* VISIT BUTTON */
 .edu-visit-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 20px;
-    background: #ffae00;
-    border: 1px solid black;
-     
-    color: black;
+    padding: 11px 22px;
+    border-radius: 12px;
+    background: var(--btn-primary-bg);
+    border: 1px solid transparent;
+    color: var(--btn-primary-text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
     transition: all 0.3s ease;
     white-space: nowrap;
+    box-shadow: var(--btn-primary-shadow);
+}
 
-    box-shadow: 3px 3px #ffffff;
-}
 .edu-visit-btn:hover {
-    background: #ffae00;
-    color: #000000;
-    border-color: #ffae00;
-    transform: translateY(-2px); 
+    box-shadow: var(--btn-primary-hover-shadow);
+    transform: translateY(-2px);
 }
+
 .edu-visit-btn i {
     font-size: 12px;
 }
 
-/* TAGS CHIPS AT BOTTOM */
+/* TAGS */
 .degree-footer-tags {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
 }
-.edu-tag {
-    padding: 6px 16px;
-    background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-   
-    color: black;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.3s ease;
 
-    box-shadow: 3px 3px #ffae00;
-    border: 1px solid black;
+.edu-tag {
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid var(--tag-border);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.3s ease;
 }
 
-/* CERTIFICATES ROW GRID LAYOUT (Laptop & 27" Monitors) */
-/* =================================================== */
+.edu-tag:hover {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: transparent;
+}
+
+/* 5. CERTIFICATES */
 .edu-certifications-row-container {
     width: 100%;
     display: flex;
     flex-direction: column;
     margin-top: 50px;
 }
+
 .cert-screenshot-row-grid {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch; /* Taaki teeno cards ki height automatic ek barabar rahe */
-    gap: 25px; /* Cards ke beech ka sateek horizontal gap */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
     width: 100%;
 }
+
 .screenshot-style-card {
-    flex: 1; /* Teeno cards barabar 33% area scale karenge */
-    background: rgba(255, 255, 255, 0.04); /* Premium Translucent Glass Look */
-    border: 1px solid #ffffff;
-   
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* Taaki top banner corners se bahar na nikle */
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    box-shadow: 5px 5px #ffae00;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--glass-card-shadow);
 }
+
 .screenshot-style-card:hover {
-    border-color: #ffae00;
-    transform: translateY(-3px); /* Halka sa elegant premium elevation */
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
+    transform: translateY(-4px);
 }
+
 .cert-card-top-banner {
     width: 100%;
-    height: 200px; /* 🛠️ LOGO SIZE INCREASE: Banner height ko thoda aur badhaya taaki logo ko space mile */
+    height: 200px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10px;
+    padding: 16px;
     position: relative;
     overflow: hidden;
 }
+
 .cert-card-top-banner.skill-india-bg {
-    background: linear-gradient(135deg, #1C1C1C, rgba(61, 43, 19, 0.9));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, #1c1c1c, rgba(61, 43, 19, 0.92));
+    border-bottom: 1px solid var(--glass-card-border);
 }
 
-.cert-banner-logo-img {
-    height: 92%; 
-    width: auto;
-    object-fit: contain;
-    transition: all 0.4s ease;
-    filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.25));
-}
+.cert-banner-logo-img,
 .cert-banner-logo-img3 {
-    height: 110%; 
+    max-height: 90%;
+    max-width: 85%;
     width: auto;
     object-fit: contain;
     transition: all 0.4s ease;
     filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.25));
 }
+
 .cert-banner-link {
     text-decoration: none !important;
     display: block;
@@ -397,126 +431,138 @@
     position: relative;
     cursor: pointer;
 }
+
 .cert-hover-overlay-mask {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    
-    /* Transparent dark blur background jo main site layout colors se blend ho sake */
-    background: rgba(0, 0, 0, 0.432); 
+    inset: 0;
+    background: rgba(9, 12, 19, 0.55);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    
     display: flex;
     justify-content: center;
     align-items: center;
-    
-    /* Initially chupa rahega */
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s ease;
     z-index: 5;
 }
+
 .cert-overlay-text {
-    font-size: 14px;
-    color: black; /* Strict Premium Yellow Theme */
+    font-size: 13px;
+    color: var(--btn-primary-text);
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    border: 1px solid black;
-    padding: 6px 16px;
-
-    box-shadow: 0 4px 15px rgba(255, 174, 0, 0.15);
-    background: #ffae00;
-    box-shadow: 3px 3px #ffffff;
+    border-radius: 10px;
+    padding: 8px 18px;
+    background: var(--btn-primary-bg);
+    box-shadow: var(--btn-primary-shadow);
 }
+
 .cert-banner-link:hover .cert-hover-overlay-mask {
-    opacity: 1; /* Mouse aate hi transparency layer smooth open ho jayegi */
+    opacity: 1;
 }
 
-.cert-banner-link:hover .cert-banner-logo-img {
-    transform: scale(1.05); /* Halka sa elegant expansion inside the background mask */
+.cert-banner-link:hover .cert-banner-logo-img,
+.cert-banner-link:hover .cert-banner-logo-img3 {
+    transform: scale(1.05);
 }
+
 .cert-card-bottom-details {
-    padding: 18px 15px;
-    background: rgba(255, 255, 255, 0.02);
+    padding: 20px 18px;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
     flex: 1;
 }
+
 .cert-card-bottom-details h3 {
-    font-size: 25px;
-    color: #ffae00;
+    font-size: 22px;
+    color: var(--accent-orange);
     font-weight: 700;
     margin: 0 0 6px 0;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
+
 .cert-instructor {
-    font-size: 18px;
-    color: rgba(255, 255, 255, 1);
+    font-size: 15px;
+    color: var(--text-secondary);
     margin: 0;
     font-weight: 500;
 }
 
-
-
 /* =================================================== */
-/* 5. RESPONSIVE MEDIA BREAKPOINT (< 768px) */
+/* RESPONSIVE                                          */
 /* =================================================== */
+@media (max-width: 960px) {
+    .cert-screenshot-row-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
+    #education-section {
+        padding: 105px 0 40px;
+    }
+
     .edu-row-split {
         flex-direction: column-reverse;
-        gap: 40px;
-        width: 100% !important;
+        gap: 30px;
+        width: 100%;
     }
-    
+
     .edu-logos-grid {
         justify-content: center;
-
+        gap: 18px;
     }
+
     .edu-heading-block {
         text-align: center;
     }
+
     .edu-card-outer-wrapper {
         flex-direction: column;
         gap: 20px;
     }
-    .edu-image-container-box{
-        margin-top: -30px;
+
+    .outside-college-logo-box {
+        width: 110px;
+        height: 110px;
     }
+
     .degree-header {
         flex-direction: column;
         gap: 15px;
         text-align: center;
     }
-    .degree-full-card-v2 {
-        padding: 15px;
-        margin: 5px;
+
+    .degree-heading-row {
+        justify-content: center;
     }
+
+    .degree-full-card-v2 {
+        padding: 20px;
+        width: 100%;
+    }
+
     .degree-body {
         text-align: center;
     }
+
     .degree-footer-tags {
         justify-content: center;
     }
-    
+
     .edu-right-img {
-        width: 100% !important;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        width: 100%;
     }
+
     .cert-screenshot-row-grid {
-        flex-direction: column; 
-        gap: 30px;
-        width: 90%;
-        margin: 0 auto;
+        grid-template-columns: 1fr;
+        gap: 22px;
     }
-    
+
     .cert-card-top-banner {
-        height: 150px; 
+        height: 165px;
     }
 }

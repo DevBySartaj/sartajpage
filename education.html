@@ -37,8 +37,8 @@
     <meta property="og:title" content="Education | Sartaj Page">
     <meta property="og:description" content="Explore the education, qualifications, certifications, academic achievements, and learning journey of Sartaj Ali.">
     <meta property="og:url" content="https://www.sartajpage.site/education.html">
-    <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
-    <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image" content="https://www.sartajpage.site/images/webdp.png">
+    <meta property="og:image:secure_url" content="https://www.sartajpage.site/images/webdp.png">
     <meta property="og:image:alt" content="Education | Sartaj Page">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Education | Sartaj Page">
     <meta name="twitter:description" content="Explore the education, qualifications, certifications, academic achievements, and learning journey of Sartaj Ali.">
-    <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
+    <meta name="twitter:image" content="https://www.sartajpage.site/images/webdp.png">
 
     <!-- =========================
          Favicon
@@ -73,6 +73,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="mobile.css">
     <link rel="stylesheet" href="education.css">
+
+    <!-- =========================
+         Theme Controller
+    ========================== -->
+    <script src="theme.js"></script>
 
     
 
@@ -104,9 +109,9 @@
         "name":"Sartaj Ali",
         "alternateName":"Sartaj Page",
         "url":"https://www.sartajpage.site/",
-        "image":"https://www.sartajpage.site/webdp.png",
+        "image":"https://www.sartajpage.site/images/webdp.png",
         "sameAs":[
-          "https://www.sartazpage.web.app/"
+          "https://sartajpage.web.app/"
         ]
       }
     }
@@ -145,22 +150,22 @@
     <!-- Top Animated Banner -->
 <div id="topBanner" class="top-banner">
   <div class="banner-content">
-    <!-- LEFT SIDE: DP / Photo -->
-    <div class="dp-wrapper">
-      <img src="/images/webdp.png" alt="DP" class="banner-dp">
-    </div>
-    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <!-- LEFT SIDE: Text + Buttons (Stacked) -->
     <div class="right-content">
       <div class="banner-text">
         <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
        <p>Join the community for cool tech & dev content! 🚀</p>
       </div>
       <div class="banner-buttons">
-        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" onclick="hideBanner()" class="btn-sub">
+        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" rel="noopener noreferrer" onclick="hideBanner()" class="btn-sub">
           Subscribe
         </a>
         <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
       </div>
+    </div>
+    <!-- RIGHT SIDE: User's DP image -->
+    <div class="dp-wrapper">
+      <img src="images/main.png" alt="DevBySartaj" class="banner-dp">
     </div>
   </div>
 </div>
@@ -171,7 +176,7 @@
 
             <a href="index.html" class="logo">
                 <img class="hi-logo" src="images/1f44b.gif" alt="Waving hand">
-                <span class="logo-text">DevBySartaj /></span>
+                <span class="logo-text">DevBySartaj &lt;/&gt;</span>
             </a>
 
             <ul class="nav-links">
@@ -192,16 +197,26 @@
                     </ul>
                 </li>
 
-                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li class="nav-theme-item">
+                    <button id="themeToggleDesktop" class="theme-toggle-btn desktop-theme-btn" aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-mobile-actions">
+                <button id="themeToggleMobile" class="theme-toggle-btn mobile-theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -214,7 +229,7 @@
             <li><a href="jorney.html">Experience</a></li>
             <li><a href="portfolio.html">Some Projects</a></li>
             <li><a href="opensource.html">Open Source Core</a></li>
-            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -223,7 +238,10 @@
 <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 
     <!-- Background Animation -->
-    <div class="hero-bg-animation">
+    <div class="bg-particle-and-shape" aria-hidden="true">
+        <div class="geo-shape geo-1"></div>
+        <div class="geo-shape geo-2"></div>
+        <div class="geo-shape geo-3"></div>
 
         <div class="particles">
             <span class="particle"></span>
@@ -240,7 +258,6 @@
             <span class="particle"></span>
             <span class="particle"></span>
         </div>
-
     </div>
 
     <!-- education-section -->
@@ -390,55 +407,12 @@
 
     </div> <!-- End of edu-card-outer-wrapper -->
 
-
-    <!-- 2 degree card -->
-    <div class="edu-card-outer-wrapper">
-        
-        <!-- Outside Left Logo -->
-        <div class="outside-college-logo-box">
-            <img src="https://ik.imagekit.io/syustaging/SYU_PREPROD/LOGO_7owqh2Xxo.webp?tr=w-3840" alt="Patna Science College Logo" class="outside-logo-img">
-        </div>
-
-        <!-- Main Text Card Frame (Ab yeh clickable link nahi hai, stable box hai) -->
-        <div class="degree-full-card-v2">
-            <div class="degree-header">
-                <div class="degree-title-block">
-                     
-                    <span class="degree-timeline">2023 - 2026 (Final Year)</span>
-                    <div class="degree-heading-row">
-                        <i class="fa-solid fa-graduation-cap degree-title-icon"></i>
-                        <h3>Bachelor of Science (B.Sc. in Physics)</h3>
-                    </div>
-                    <p class="degree-college">Patna Science College PU, Patna</p>
-                </div>
-                
-                <!-- 🛠️ NEW VISIT SITE BUTTON ADDED HERE -->
-                <a href="https://pup.ac.in" target="_blank" rel="noopener noreferrer" class="edu-visit-btn">
-                    <span>Visit Site</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            </div>
-            
-            <p class="degree-body">
-                Developing high-level mathematical modeling, structural analytics, and data logic through core Physics studies. During my academic semester, I explicitly mastered <strong>C Programming</strong> to implement practical problem-solving logic and write source code for physics-based numerical simulations. This academic coding foundation acts as my core power to easily grasp low-level programming structures, manage CPU registers, and write high-performance computational algorithm logic.
-            </p>
-            
-            <div class="degree-footer-tags">
-                <span class="edu-tag">Analytical Mindset</span>
-                <span class="edu-tag">C Programming Semester Lab</span>
-                <span class="edu-tag">Mathematical Modeling</span>
-                <span class="edu-tag">Hardware Mechanics</span>
-            </div>
-        </div> <!-- End of degree-full-card-v2 -->
-
-    </div> <!-- End of edu-card-outer-wrapper -->
-
 </div>
 
 
 <!-- CERTIFICATIONS SECTION (Bada Logo + Full Cover Hover Div overlay) -->
 <div class="edu-certifications-row-container">
-    <h2 class="section-divider-title">Certifications & Traning</h2>
+    <h2 class="section-divider-title">Certifications &amp; Training</h2>
     
     <div class="cert-screenshot-row-grid">
         
@@ -465,7 +439,7 @@
         <div class="screenshot-style-card">
             <a href="https://drive.google.com/file/d/1c-V52DW10XeCXkCzKOToCVspP8UTzscL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-banner-link">
                 <div class="cert-card-top-banner skill-india-bg">
-                    <img src="images/kyp logo.png" alt="Skill India Logo" class="cert-banner-logo-img">
+                    <img src="images/kyp logo.png" alt="Kushal Yuva Program Logo" class="cert-banner-logo-img">
                     <div class="cert-hover-overlay-mask">
                         <span class="cert-overlay-text">Certificate</span>
                     </div>
@@ -473,7 +447,7 @@
             </a>
             <div class="cert-card-bottom-details">
                 <h3>Kushal Yuva Program</h3>
-                <p class="cert-instructor">-Bihar Skill Development Mission</p>
+                <p class="cert-instructor">- Bihar Skill Development Mission</p>
             </div>
         </div>
 
@@ -481,7 +455,7 @@
         <div class="screenshot-style-card">
             <a href="https://drive.google.com/file/d/1Xu06eQNye5LbDj3u_kX6fuVtonNIwYzT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-banner-link">
                 <div class="cert-card-top-banner skill-india-bg">
-                    <img width="200px" src="images/ADCA-Course.png" alt="Skill India Logo" class="cert-banner-logo-img3">
+                    <img src="images/ADCA-Course.png" alt="ADCA Computer Course Logo" class="cert-banner-logo-img3">
                     <div class="cert-hover-overlay-mask">
                         <span class="cert-overlay-text">Certificate</span>
                     </div>
@@ -514,8 +488,8 @@
 
             <div class="social-links">
                 <a href="https://github.com/DevBySartaj" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" aria-label="https://www.instagram.com/devbysartaj/?__pwa=1"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/devbysartaj/?__pwa=1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
         </div>
 
@@ -524,10 +498,10 @@
             <h4>Quick Links</h4>
             <ul class="footer-links">
                 <li><a href="https://blogdevbysartaj.web.app/about" target="_blank" rel="noopener noreferrer">About Me</a></li>
-                <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="portfolio.html">Projects</a></li>
+                <li><a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="https://blogdevbysartaj.web.app/html/blogpage01" target="_blank" rel="noopener noreferrer">Blogs-page</a></li>
-                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank">My Gear</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank" rel="noopener noreferrer">My Gear</a></li>
             </ul>
         </div>
 
@@ -536,7 +510,7 @@
             <h4>Services</h4>
             <ul class="footer-links">
                 <li><a href="index.html">Full-Stack Development</a></li>
-                <li><a href="index.html">UI/UX & Graphic Design</a></li>
+                <li><a href="index.html">UI/UX &amp; Graphic Design</a></li>
                 <li><a href="index.html">Software Development</a></li>
             </ul>
 
@@ -546,9 +520,9 @@
         <div class="footer-column contact-info">
             <h4>Get In Touch</h4>
             <p class="getintouchp">Have a project in mind? Let's collaborate.</p>
-            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank">Work With Us</a>
+            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank" rel="noopener noreferrer">Work With Us</a>
             <br>
-            <a href="mailto:sartjpu54@gmail.com" target="_blank" class="footer-cta-btn">
+            <a href="mailto:sartajpu54@gmail.com" class="footer-cta-btn">
                 <i class="fa-solid fa-envelope"></i> Hire Me
             </a>
         </div>
@@ -557,7 +531,7 @@
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
         <div class="footer-bottom-container">
-            <p class="footer-copyright">© 2026 Sartaz Page. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 Sartaj Page. All rights reserved.</p>
             <div class="footer-legal">
                 <a href="#privacy">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -571,7 +545,7 @@
    
                     
 
-<script src="tooplate-titan-script.js"></script>
+<script src="main.js"></script>
 
 
 

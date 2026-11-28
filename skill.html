@@ -21,7 +21,7 @@
 
     <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link rel="canonical" href="https://www.sartajpage.site/expertise.html">
+    <link rel="canonical" href="https://www.sartajpage.site/skill.html">
 
     <!-- =========================
          Theme
@@ -39,10 +39,10 @@
 
     <meta property="og:description" content="Discover the technical skills, programming languages, tools, frameworks, and expertise of Sartaj Ali.">
 
-    <meta property="og:url" content="https://www.sartajpage.site/expertise.html">
+    <meta property="og:url" content="https://www.sartajpage.site/skill.html">
 
-    <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
-    <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image" content="https://www.sartajpage.site/images/webdp.png">
+    <meta property="og:image:secure_url" content="https://www.sartajpage.site/images/webdp.png">
     <meta property="og:image:alt" content="Skills & Expertise | Sartaj Page">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -54,8 +54,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Skills & Expertise | Sartaj Page">
     <meta name="twitter:description" content="Discover the technical skills, programming languages, frameworks, and expertise of Sartaj Ali.">
-    <meta name="twitter:url" content="https://www.sartajpage.site/expertise.html">
-    <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
+    <meta name="twitter:url" content="https://www.sartajpage.site/skill.html">
+    <meta name="twitter:image" content="https://www.sartajpage.site/images/webdp.png">
     <meta name="twitter:image:alt" content="Skills & Expertise | Sartaj Page">
 
     <!-- =========================
@@ -82,6 +82,11 @@
     <link rel="stylesheet" href="skill.css">
 
     <!-- =========================
+         Theme Controller
+    ========================== -->
+    <script src="theme.js"></script>
+
+    <!-- =========================
          Font Awesome
     ========================== -->
     <link rel="stylesheet"
@@ -97,7 +102,7 @@
       "@context":"https://schema.org",
       "@type":"WebPage",
       "name":"Skills & Expertise | Sartaj Page",
-      "url":"https://www.sartajpage.site/expertise.html",
+      "url":"https://www.sartajpage.site/skill.html",
       "description":"Explore the technical skills, tools, programming languages, frameworks, and expertise of Sartaj Ali.",
       "isPartOf":{
         "@type":"WebSite",
@@ -109,9 +114,9 @@
         "name":"Sartaj Ali",
         "alternateName":"Sartaj Page",
         "url":"https://www.sartajpage.site/",
-        "image":"https://www.sartajpage.site/webdp.png",
+        "image":"https://www.sartajpage.site/images/webdp.png",
         "sameAs":[
-          "https://www.sartazpage.web.app/"
+          "https://sartajpage.web.app/"
         ]
       }
     }
@@ -146,22 +151,22 @@
     <!-- Top Animated Banner -->
 <div id="topBanner" class="top-banner">
   <div class="banner-content">
-    <!-- LEFT SIDE: DP / Photo -->
-    <div class="dp-wrapper">
-      <img src="/images/webdp.png" alt="DP" class="banner-dp">
-    </div>
-    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <!-- LEFT SIDE: Text + Buttons (Stacked) -->
     <div class="right-content">
       <div class="banner-text">
         <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
        <p>Join the community for cool tech & dev content! 🚀</p>
       </div>
       <div class="banner-buttons">
-        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" onclick="hideBanner()" class="btn-sub">
+        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" rel="noopener noreferrer" onclick="hideBanner()" class="btn-sub">
           Subscribe
         </a>
         <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
       </div>
+    </div>
+    <!-- RIGHT SIDE: User's DP image -->
+    <div class="dp-wrapper">
+      <img src="images/main.png" alt="DevBySartaj" class="banner-dp">
     </div>
   </div>
 </div>
@@ -172,7 +177,7 @@
 
             <a href="index.html" class="logo">
                 <img class="hi-logo" src="images/1f44b.gif" alt="Waving hand">
-                <span class="logo-text">DevBySartaj /></span>
+                <span class="logo-text">DevBySartaj &lt;/&gt;</span>
             </a>
 
             <ul class="nav-links">
@@ -193,16 +198,26 @@
                     </ul>
                 </li>
 
-                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li class="nav-theme-item">
+                    <button id="themeToggleDesktop" class="theme-toggle-btn desktop-theme-btn" aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-mobile-actions">
+                <button id="themeToggleMobile" class="theme-toggle-btn mobile-theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -215,7 +230,7 @@
             <li><a href="jorney.html">Experience</a></li>
             <li><a href="portfolio.html">Some Projects</a></li>
             <li><a href="opensource.html">Open Source Core</a></li>
-            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -224,7 +239,10 @@
 <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 
     <!-- Background Animation -->
-    <div class="hero-bg-animation">
+    <div class="bg-particle-and-shape" aria-hidden="true">
+        <div class="geo-shape geo-1"></div>
+        <div class="geo-shape geo-2"></div>
+        <div class="geo-shape geo-3"></div>
 
         <div class="particles">
             <span class="particle"></span>
@@ -241,18 +259,17 @@
             <span class="particle"></span>
             <span class="particle"></span>
         </div>
-
     </div>
 
     <!-- Skill Section -->
 
     <!-- TECHNICAL EXPERTISE SECTION -->
-<section id="skills" class="fade-in">
+<section id="skills">
     <div class="container">
         
         <!-- Section Title Content Header -->
         <div class="section-header-skill">
-            <h2 class="section-title-skill">Technical Expertise</h2>
+            <h1 class="section-title-skill">Technical Expertise</h1>
             <p class="section-subtitle-skill">Combining low-level systems engineering with advanced production vector logic.</p>
         </div>
 
@@ -355,13 +372,15 @@
 
 
 <!-- GENAI & NEURAL SYSTEMS CORE LAB (AI PNG Logo Setup) -->
- <h1 class=" skill-h1">Research Labs & Engineering Domains</h1>
- <p class="skill-subtitle">
-    Exploring Artificial Intelligence, Operating Systems, Web Technologies,
-    Graphics Engineering, Physics, and Hardware Architecture.
-</p>
-<section id="ai-research-lab" class="fade-in">
+<section id="ai-research-lab">
     <div class="container-ai">
+        <div class="section-header-skill">
+            <h2 class="skill-h1">Research Labs &amp; Engineering Domains</h2>
+            <p class="skill-subtitle">
+                Exploring Artificial Intelligence, Operating Systems, Web Technologies,
+                Graphics Engineering, Physics, and Hardware Architecture.
+            </p>
+        </div>
 
     <!-- 1st -->
         <div class="ai-workspace-box">
@@ -397,7 +416,7 @@
         </div> <!-- End of ai-workspace-box -->
 
     <!-- 🛠️ 2nd CARD: Low-Level OS Kernel Development -->
-        <div class="ai-workspace-box" style="margin-top: 50px;"> <!-- Margin top joda hai taaki dono cards ke beech me 27" monitor par gap dikhe -->
+        <div class="ai-workspace-box"> <!-- Margin top joda hai taaki dono cards ke beech me 27" monitor par gap dikhe -->
             <!-- Left Side: Interactive Vector Graphic Frame with OS Logo Image -->
             <div class="ai-visual-panel">
                 <div class="ai-glow-orb"></div>
@@ -433,7 +452,7 @@
     
          <!-- 🛠️ 3rd CARD: FIXED & UPDATED - Self-Taught Vector Graphics & Print UI -->
         <!-- Pehle ye duplicate ho raha tha, ab isko aapki original graphics design asset me badal diya hai -->
-        <div class="ai-workspace-box" style="margin-top: 50px;">
+        <div class="ai-workspace-box">
             <!-- Left Side: Interactive Vector Graphic Frame with Graphics Logo Image -->
             <div class="ai-visual-panel">
                 <div class="ai-glow-orb"></div>
@@ -468,7 +487,7 @@
         </div>
 
             <!-- 🛠️ 4th CARD: Full-Stack Web Architecture Lab -->
-        <div class="ai-workspace-box" style="margin-top: 50px;">
+        <div class="ai-workspace-box">
             <!-- Left Side: Interactive Vector Graphic Frame with Web Logo Image -->
             <div class="ai-visual-panel">
                 <div class="ai-glow-orb"></div>
@@ -503,7 +522,7 @@
         </div> <!-- End of 4th ai-workspace-box -->
 
                 <!-- 🛠️ 5th CARD: Corporate IT & Business Automation (ADCA) -->
-        <div class="ai-workspace-box" style="margin-top: 50px;">
+        <div class="ai-workspace-box">
             <!-- Left Side: Interactive Vector Graphic Frame with Data Logo Image -->
             <div class="ai-visual-panel">
                 <div class="ai-glow-orb"></div>
@@ -538,7 +557,7 @@
         </div> <!-- End of 5th ai-workspace-box -->
 
                 <!-- 🛠️ 6th CARD: Academic Foundation & Physics Research Track -->
-        <div class="ai-workspace-box" style="margin-top: 50px;">
+        <div class="ai-workspace-box">
             <!-- Left Side: Interactive Vector Graphic Frame with Physics Logo Image -->
             <div class="ai-visual-panel">
                 <div class="ai-glow-orb"></div>
@@ -573,7 +592,7 @@
         </div> <!-- End of 6th ai-workspace-box -->
 
                 <!-- 🛠️ 7th CARD: Hardware Engineering & Desktop Architecture Lab -->
-        <div class="ai-workspace-box" style="margin-top: 50px;">
+        <div class="ai-workspace-box">
             <!-- Left Side: Interactive Vector Graphic Frame with Hardware Logo Image -->
             <div class="ai-visual-panel">
                 <div class="ai-glow-orb"></div>
@@ -641,8 +660,8 @@
 
             <div class="social-links">
                 <a href="https://github.com/DevBySartaj" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" aria-label="https://www.instagram.com/devbysartaj/?__pwa=1"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/devbysartaj/?__pwa=1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
         </div>
 
@@ -651,10 +670,10 @@
             <h4>Quick Links</h4>
             <ul class="footer-links">
                 <li><a href="https://blogdevbysartaj.web.app/about" target="_blank" rel="noopener noreferrer">About Me</a></li>
-                <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="portfolio.html">Projects</a></li>
+                <li><a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="https://blogdevbysartaj.web.app/html/blogpage01" target="_blank" rel="noopener noreferrer">Blogs-page</a></li>
-                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank">My Gear</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank" rel="noopener noreferrer">My Gear</a></li>
             </ul>
         </div>
 
@@ -663,7 +682,7 @@
             <h4>Services</h4>
             <ul class="footer-links">
                 <li><a href="index.html">Full-Stack Development</a></li>
-                <li><a href="index.html">UI/UX & Graphic Design</a></li>
+                <li><a href="index.html">UI/UX &amp; Graphic Design</a></li>
                 <li><a href="index.html">Software Development</a></li>
             </ul>
 
@@ -673,9 +692,9 @@
         <div class="footer-column contact-info">
             <h4>Get In Touch</h4>
             <p class="getintouchp">Have a project in mind? Let's collaborate.</p>
-            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank">Work With Us</a>
+            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank" rel="noopener noreferrer">Work With Us</a>
             <br>
-            <a href="mailto:sartjpu54@gmail.com" target="_blank" class="footer-cta-btn">
+            <a href="mailto:sartajpu54@gmail.com" class="footer-cta-btn">
                 <i class="fa-solid fa-envelope"></i> Hire Me
             </a>
         </div>
@@ -684,7 +703,7 @@
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
         <div class="footer-bottom-container">
-            <p class="footer-copyright">© 2026 Sartaz Page. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 Sartaj Page. All rights reserved.</p>
             <div class="footer-legal">
                 <a href="#privacy">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -697,7 +716,7 @@
 
 
 
-    <script src="tooplate-titan-script.js"></script>
+    <script src="main.js"></script>
 
 </body>
 </html>

@@ -41,8 +41,8 @@
 
     <meta property="og:url" content="https://www.sartajpage.site/opensource.html">
 
-    <meta property="og:image" content="https://www.sartajpage.site/webdp.png">
-    <meta property="og:image:secure_url" content="https://www.sartajpage.site/webdp.png">
+    <meta property="og:image" content="https://www.sartajpage.site/images/webdp.png">
+    <meta property="og:image:secure_url" content="https://www.sartajpage.site/images/webdp.png">
     <meta property="og:image:alt" content="Open Source | Sartaj Page">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
 
     <meta name="twitter:url" content="https://www.sartajpage.site/opensource.html">
 
-    <meta name="twitter:image" content="https://www.sartajpage.site/webdp.png">
+    <meta name="twitter:image" content="https://www.sartajpage.site/images/webdp.png">
 
     <meta name="twitter:image:alt" content="Open Source | Sartaj Page">
 
@@ -85,6 +85,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="mobile.css">
     <link rel="stylesheet" href="opensourse.css">
+
+    <!-- =========================
+         Theme Controller
+    ========================== -->
+    <script src="theme.js"></script>
 
     <!-- =========================
          Font Awesome
@@ -114,9 +119,9 @@
         "name":"Sartaj Ali",
         "alternateName":"Sartaj Page",
         "url":"https://www.sartajpage.site/",
-        "image":"https://www.sartajpage.site/webdp.png",
+        "image":"https://www.sartajpage.site/images/webdp.png",
         "sameAs":[
-          "https://www.sartazpage.web.app/"
+          "https://sartajpage.web.app/"
         ]
       }
     }
@@ -151,22 +156,22 @@
     <!-- Top Animated Banner -->
 <div id="topBanner" class="top-banner">
   <div class="banner-content">
-    <!-- LEFT SIDE: DP / Photo -->
-    <div class="dp-wrapper">
-      <img src="/images/webdp.png" alt="DP" class="banner-dp">
-    </div>
-    <!-- RIGHT SIDE: Text + Buttons (Stacked) -->
+    <!-- LEFT SIDE: Text + Buttons (Stacked) -->
     <div class="right-content">
       <div class="banner-text">
         <h4>Welcome to My Portfolio! ✨ <br> I'm <span>DevBySartaj</span>.</h4>
        <p>Join the community for cool tech & dev content! 🚀</p>
       </div>
       <div class="banner-buttons">
-        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" onclick="hideBanner()" class="btn-sub">
+        <a href="https://www.youtube.com/@DevBySartaj" target="_blank" rel="noopener noreferrer" onclick="hideBanner()" class="btn-sub">
           Subscribe
         </a>
         <button onclick="hideBanner()" class="btn-cancel">Cancel</button>
       </div>
+    </div>
+    <!-- RIGHT SIDE: User's DP image -->
+    <div class="dp-wrapper">
+      <img src="images/main.png" alt="DevBySartaj" class="banner-dp">
     </div>
   </div>
 </div>
@@ -178,7 +183,7 @@
 
             <a href="index.html" class="logo">
                 <img class="hi-logo" src="images/1f44b.gif" alt="Waving hand">
-                <span class="logo-text">DevBySartaj /></span>
+                <span class="logo-text">DevBySartaj &lt;/&gt;</span>
             </a>
 
             <ul class="nav-links">
@@ -194,21 +199,31 @@
                     </a>
 
                     <ul class="nav-dropdown-menu">
-                        <li><a href="portfolio.html" >Some Projects</a></li>
+                        <li><a href="portfolio.html">Some Projects</a></li>
                         <li><a href="opensource.html" class="active">Open Source Core</a></li>
                     </ul>
                 </li>
 
-                <li><a href="https://blogdevbysartaj.web.app/" target="_blank">Blog-Site</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li class="nav-theme-item">
+                    <button id="themeToggleDesktop" class="theme-toggle-btn desktop-theme-btn" aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
                 <li class="nav-time-item"><span id="liveClock" class="nav-clock">00:00:00 AM</span></li>
             </ul>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-mobile-actions">
+                <button id="themeToggleMobile" class="theme-toggle-btn mobile-theme-btn" aria-label="Toggle dark/light mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -219,9 +234,9 @@
             <li><a href="education.html">Qualification</a></li>
             <li><a href="skill.html">Expertise</a></li>
             <li><a href="jorney.html">Experience</a></li>
-            <li><a href="portfolio.html" >Some Projects</a></li>
+            <li><a href="portfolio.html">Some Projects</a></li>
             <li><a href="opensource.html" class="active">Open Source Core</a></li>
-            <li><a href="https://blogdevbysartaj.web.app/">Blog-Site</a></li>
+            <li><a href="https://blogdevbysartaj.web.app/" target="_blank" rel="noopener noreferrer">Blog-Site</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li class="nav-time-item"><span id="mobileLiveClock" class="nav-clock">00:00:00 AM</span></li>
         </ul>
@@ -231,7 +246,11 @@
 
 
     <!-- Background Animation -->
-    <div class="hero-bg-animation">
+    <div class="bg-particle-and-shape" aria-hidden="true">
+        <div class="geo-shape geo-1"></div>
+        <div class="geo-shape geo-2"></div>
+        <div class="geo-shape geo-3"></div>
+
         <div class="particles">
             <span class="particle"></span>
             <span class="particle"></span>
@@ -247,15 +266,14 @@
             <span class="particle"></span>
             <span class="particle"></span>
         </div>
-
     </div>
 
     <!-- Portfolio Section -->
 <section id="learning-ecosystem">
     <div class="open-container">
-        <h2 class="open-section-title">
-            🌟 Learning & Development Ecosystem
-        </h2>
+        <h1 class="open-section-title">
+            🌟 Learning &amp; Development Ecosystem
+        </h1>
         <p class="ecosystem-desc">
             My journey as a self-taught developer has been shaped by AI tools,
             educational content, open-source communities, and modern development
@@ -271,7 +289,7 @@
             </div>
 
             <div class="ecosystem-card">
-                <img src="images/logo gemini new.jpeg" alt="Gemeni">
+                <img src="images/logo gemini new.jpeg" alt="Gemini">
                 <span>Gemini</span>
             </div>
 
@@ -283,18 +301,18 @@
 
             <div class="ecosystem-card">
                 <img src="images/cloud AI.jpeg" alt="Cloud AI">
-                <span>cloud AI</span>
+                <span>Cloud AI</span>
             </div>
 
             <!-- Google -->
             <div class="ecosystem-card">
-                <img src="https://icons.veryicon.com/png/o/application/app-icon-7/google-102.png" alt="Google">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google">
                 <span>Google</span>
             </div>
 
             <!-- YouTube -->
             <div class="ecosystem-card">
-                <img src="https://img.magnific.com/premium-vector/red-youtube-logo-social-media-logo_197792-1803.jpg?semt=ais_hybrid&w=740&q=80" alt="YouTube">
+                <img src="images/tyoutube logo.jpg" alt="YouTube">
                 <span>YouTube</span>
             </div>
 
@@ -306,19 +324,19 @@
 
             <!-- Python -->
             <div class="ecosystem-card">
-                <img src="https://images.icon-icons.com/2699/PNG/512/python_logo_icon_168886.png" alt="Python">
+                <img src="images/python-96.png" alt="Python">
                 <span>Python</span>
             </div>
 
             <!-- Linux -->
             <div class="ecosystem-card">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/d/dd/Linux_logo.jpg" alt="Linux">
+                <img src="images/linux-96.png" alt="Linux">
                 <span>Linux</span>
             </div>
 
             <!-- Stack Overflow -->
             <div class="ecosystem-card">
-                <img src="https://www.shutterstock.com/image-vector/icon-stack-layers-parallel-plane-260nw-2415169173.jpg" alt="Stack Overflow">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/stackoverflow/stackoverflow-original.svg" alt="Stack Overflow">
                 <span>Stack Overflow</span>
             </div>
 
@@ -329,8 +347,8 @@
             </div>
 
             <div class="ecosystem-card">
-                <img src="images/LeetCode.jpeg" alt="leetcode">
-                <span>Leetcode</span>
+                <img src="images/LeetCode.jpeg" alt="LeetCode">
+                <span>LeetCode</span>
             </div>
 
             <div class="ecosystem-card">
@@ -344,12 +362,12 @@
             </div>
 
             <div class="ecosystem-card">
-                <img src="images/Vs Code Sticker.jpeg" alt="VsCode">
-                <span>VsCode</span>
+                <img src="images/Vs Code Sticker.jpeg" alt="VS Code">
+                <span>VS Code</span>
             </div>
 
             <div class="ecosystem-card">
-                <img src="https://ih1.redbubble.net/image.2684237446.2235/st,small,507x507-pad,600x600,f8f8f8.jpg" alt="GCC">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gcc/gcc-original.svg" alt="GCC">
                 <span>GCC</span>
             </div>
             <div class="ecosystem-card">
@@ -358,12 +376,12 @@
             </div>
 
             <div class="ecosystem-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjD95ZR-DTM0odnOJa2W2y5stUXx1AYta8pMiQZVVsd6regGnpp6uKK9U&s=10" alt="Docker">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
                 <span>Docker</span>
             </div>
 
             <div class="ecosystem-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOaDKCalkepAnvuScMWv-kdWcLOVPolu5zVcKI1S47X2bjpwdRw0s2I44x&s=10" alt="Reddit">
+                <img src="https://www.redditstatic.com/desktop2x/img/favicon/android-icon-192x192.png" alt="Reddit">
                 <span>Reddit</span>
             </div>
 
@@ -789,8 +807,8 @@
 
             <div class="social-links">
                 <a href="https://github.com/DevBySartaj" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" aria-label="https://www.instagram.com/devbysartaj/?__pwa=1"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/devbysartaj-sartaj-296926370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/devbysartaj/?__pwa=1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
         </div>
 
@@ -799,10 +817,10 @@
             <h4>Quick Links</h4>
             <ul class="footer-links">
                 <li><a href="https://blogdevbysartaj.web.app/about" target="_blank" rel="noopener noreferrer">About Me</a></li>
-                <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="portfolio.html">Projects</a></li>
+                <li><a href="raja declartion.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="https://blogdevbysartaj.web.app/html/blogpage01" target="_blank" rel="noopener noreferrer">Blogs-page</a></li>
-                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank">My Gear</a></li>
+                <li><a href="https://blogdevbysartaj.web.app/my-gear" target="_blank" rel="noopener noreferrer">My Gear</a></li>
             </ul>
         </div>
 
@@ -811,7 +829,7 @@
             <h4>Services</h4>
             <ul class="footer-links">
                 <li><a href="index.html">Full-Stack Development</a></li>
-                <li><a href="index.html">UI/UX & Graphic Design</a></li>
+                <li><a href="index.html">UI/UX &amp; Graphic Design</a></li>
                 <li><a href="index.html">Software Development</a></li>
             </ul>
 
@@ -821,9 +839,9 @@
         <div class="footer-column contact-info">
             <h4>Get In Touch</h4>
             <p class="getintouchp">Have a project in mind? Let's collaborate.</p>
-            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank">Work With Us</a>
+            <a class="work-us" href="https://blogdevbysartaj.web.app/work-with-us" target="_blank" rel="noopener noreferrer">Work With Us</a>
             <br>
-            <a href="mailto:sartjpu54@gmail.com" target="_blank" class="footer-cta-btn">
+            <a href="mailto:sartajpu54@gmail.com" class="footer-cta-btn">
                 <i class="fa-solid fa-envelope"></i> Hire Me
             </a>
         </div>
@@ -832,7 +850,7 @@
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
         <div class="footer-bottom-container">
-            <p class="footer-copyright">© 2026 Sartaz Page. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 Sartaj Page. All rights reserved.</p>
             <div class="footer-legal">
                 <a href="#privacy">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -842,29 +860,7 @@
     </div>
 </footer>
 
-
-
-
-    <script src="tooplate-titan-script.js"></script>
-    <script>
-        function toggleAccordion(element) {
-            const content = element.querySelector('.accordion-content');
-            
-            if (element.classList.contains('active')) {
-                element.classList.remove('active');
-                content.style.maxHeight = "0px";
-            } else {
-                document.querySelectorAll('.accordion-item').forEach(item => {
-                    item.classList.remove('active');
-                    const innerContent = item.querySelector('.accordion-content');
-                    if(innerContent) innerContent.style.maxHeight = "0px";
-                });
-                
-                element.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + "px";
-            }
-        }
-    </script>
+    <script src="main.js"></script>
 
 </body>
 </html>
